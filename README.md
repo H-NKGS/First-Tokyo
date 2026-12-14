@@ -43,9 +43,10 @@
 
 ## 앨범 (장소별 사진)
 
-- 목록은 `album/index.json`(`{id, d 날, k 장소 id 또는 etc, c 한 줄, w, h, t}`), 사진은 `album/{id}.jpg`(긴 쪽 1800px)와 `album/{id}_s.jpg`(520px).
+- 목록은 `album/index.json`(`{id, d 날, k 장소 id 또는 etc, c 한 줄, x 확장자, w, h, t}`), 사진은 `album/{id}.webp`(긴 쪽 1800px, 품질 80)와 `album/{id}_s.webp`(520px, 품질 75).
+- 변환은 `assets/photo.js`: 캔버스에 다시 그려 EXIF(위치·기종)를 없애고 세로 사진 방향을 맞춘다. 크롬은 브라우저 내장 WebP, 사파리·아이폰은 내장 인코더가 없어 `assets/webp`(@jsquash/webp 1.5.0, Apache-2.0)로 만든다. 둘 다 실패하면 JPEG. 아이폰 HEIC는 올리기 칸의 accept를 jpeg·png·webp로 좁혀 아이폰이 JPEG로 바꿔 넘기게 했다.
 - 사이트: 정류장 이름 옆 "사진 N", 장소 창 안 "앨범", 날마다 "이날 사진". 누르면 크게 보기(좌우 넘기기, Esc로 닫기).
-- 올리기: `upload.html`. 환씨 기기에 저장된 깃허브 열쇠(이 저장소 Contents 쓰기만 되는 fine-grained 토큰, 2027-12-15 만료)로만 된다. 날짜와 장소를 고르고 사진을 고르면 브라우저에서 줄이고(위치 정보 등 사진 정보가 빠짐) 사진 여러 장과 목록을 커밋 하나로 올린다. 지우기, 한 줄 고치기도 같은 방식.
+- 올리기: `upload.html`. 환씨 기기에 저장된 깃허브 열쇠(이 저장소 Contents 쓰기만 되는 fine-grained 토큰, 2027-12-15 만료)로만 된다. 날짜와 장소를 고르고 사진을 고르면 브라우저에서 WebP로 줄이고 사진 여러 장과 목록을 커밋 하나로 올린다. 지우기, 한 줄 고치기도 같은 방식.
 - 휴대폰 연결: 열쇠가 있는 기기의 올리기 화면에서 "휴대폰 연결"을 누르면 QR이 나오고, 아이폰으로 찍으면 주소 `#` 뒤로 열쇠가 넘어가 그 기기에 저장된다(서버로 안 감).
 - 열쇠를 잃어버리거나 새면 github.com/settings/personal-access-tokens 에서 "First Tokyo Vibe 사진 올리기"를 지우고 새로 만든다.
 - 일정·장소 데이터는 `assets/data.js` 하나를 사이트와 올리기 화면이 같이 쓴다. QR 생성은 `assets/qrcode.min.js`(qrcode-generator 1.4.4, MIT).

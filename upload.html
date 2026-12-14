@@ -71,9 +71,9 @@ a{color:var(--sky-t)}
     <h2>어디서</h2>
     <select id="place"></select>
     <h2>사진</h2>
-    <label class="pick"><input type="file" id="files" accept="image/*" multiple>사진 고르기 (여러 장 가능)</label>
+    <label class="pick"><input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple>사진 고르기 (여러 장 가능)</label>
     <ul class="sel" id="sel"></ul>
-    <p class="note">긴 쪽 1800px로 줄여서 올리고, 위치 정보 같은 사진 정보는 빠져요. 다른 사람 얼굴이 크게 나온 사진은 빼 주세요.</p>
+    <p class="note">긴 쪽 1800px WebP로 줄여서 올리고(작은 사진 520px도 같이), 위치·기종 같은 사진 정보는 빠져요. 다른 사람 얼굴이 크게 나온 사진은 빼 주세요.</p>
     <div style="margin-top:14px"><button class="btn go" id="up" disabled>올리기</button></div>
     <p class="msg" id="upMsg" role="status" aria-live="polite"></p>
 
@@ -96,6 +96,7 @@ a{color:var(--sky-t)}
 </div>
 
 <script src="assets/data.js?v=1"></script>
+<script src="assets/photo.js?v=1"></script>
 <script>
 const OWNER = 'H-NKGS', REPO = 'First-Tokyo-Vibe', BR = 'main', KEY = 'ftv-upload-key';
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
@@ -127,19 +128,6 @@ async function commit(files, change, msg) {
   }
 }
 
-// 사진 줄이기: 캔버스로 다시 그리면 위치 정보(EXIF)가 빠진다
-async function shrink(file, max, q) {
-  const url = URL.createObjectURL(file);
-  try {
-    const img = new Image(); img.src = url; await img.decode();
-    const r = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
-    const w = Math.round(img.naturalWidth * r), h = Math.round(img.naturalHeight * r);
-    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-    const cx = cv.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(img, 0, 0, w, h);
-    const blob = await new Promise(res => cv.toBlob(res, 'image/jpeg', q));
-    return { blob, w, h };
-  } finally { URL.revokeObjectURL(url); }
-}
 const b64 = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
 const blobSha = async blob => (await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: await b64(blob), encoding: 'base64' }) })).sha;
 
@@ -168,7 +156,7 @@ function drawSel() {
 }
 function drawHave() {
   const l = list.photos.filter(p => p.d === day && p.k === place);
-  $('have').innerHTML = l.map(p => `<li><img src="${RAW}album/${p.id}_s.jpg" alt="" loading="lazy"><div><p>${p.c ? esc(p.c) : '<span style="color:var(--sub)">한 줄 없음</span>'}</p><div class="row"><button type="button" class="ghost" data-edit="${p.id}">한 줄 고치기</button><button type="button" class="ghost" data-del="${p.id}">지우기</button></div></div></li>`).join('');
+  $('have').innerHTML = l.map(p => `<li><img src="${RAW}album/${p.id}_s.${p.x || 'jpg'}" alt="" loading="lazy"><div><p>${p.c ? esc(p.c) : '<span style="color:var(--sub)">한 줄 없음</span>'}</p><div class="row"><button type="button" class="ghost" data-edit="${p.id}">한 줄 고치기</button><button type="button" class="ghost" data-del="${p.id}">지우기</button></div></div></li>`).join('');
   $('haveNone').hidden = !!l.length;
 }
 const say = (t, cls = '') => { $('upMsg').textContent = t; $('upMsg').className = 'msg ' + cls; };
@@ -189,13 +177,13 @@ $('up').addEventListener('click', async () => {
     const files = [], add = [];
     for (let i = 0; i < items.length; i++) {
       say(`${i + 1} / ${items.length} 줄이는 중`);
-      let big, small;
-      try { big = await shrink(items[i].f, 1800, .82); small = await shrink(items[i].f, 520, .78); }
-      catch { throw new Error('이 사진은 읽지 못했어요 (HEIC면 아이폰 사파리에서 올려 주세요)'); }
+      let r;
+      try { r = await shrinkPhoto(items[i].f); }
+      catch { throw new Error('이 사진은 읽지 못했어요 (맥 크롬은 HEIC를 못 읽어요. 아이폰에서 올려 주세요)'); }
       say(`${i + 1} / ${items.length} 보내는 중`);
       const id = newId(d);
-      files.push({ path: `album/${id}.jpg`, sha: await blobSha(big.blob) }, { path: `album/${id}_s.jpg`, sha: await blobSha(small.blob) });
-      add.push({ id, d, k, c: items[i].c.trim(), w: big.w, h: big.h, t: kst().slice(0, 19) + '+09:00' });
+      files.push({ path: `album/${id}.${r.x}`, sha: await blobSha(r.big) }, { path: `album/${id}_s.${r.x}`, sha: await blobSha(r.small) });
+      add.push({ id, d, k, c: items[i].c.trim(), x: r.x, w: r.w, h: r.h, t: kst().slice(0, 19) + '+09:00' });
     }
     say('저장하는 중');
     list = await commit(files, ph => ph.push(...add), `앨범: ${d} ${k} 사진 ${add.length}장`);
@@ -214,7 +202,8 @@ $('have').addEventListener('click', async e => {
     if (del) {
       if (!confirm('이 사진을 지울까요? 사이트에서도 빠져요.')) return;
       say('지우는 중');
-      list = await commit([{ path: `album/${id}.jpg`, sha: null }, { path: `album/${id}_s.jpg`, sha: null }], ph => { const i = ph.findIndex(p => p.id === id); if (i >= 0) ph.splice(i, 1); }, `앨범: 사진 지우기 ${id}`);
+      const x = (cur && cur.x) || 'jpg';
+      list = await commit([{ path: `album/${id}.${x}`, sha: null }, { path: `album/${id}_s.${x}`, sha: null }], ph => { const i = ph.findIndex(p => p.id === id); if (i >= 0) ph.splice(i, 1); }, `앨범: 사진 지우기 ${id}`);
       say('지웠어요. 1분쯤 뒤 사이트에 반영돼요.', 'ok');
     } else {
       const c = prompt('한 줄', cur ? cur.c : ''); if (c === null) return;

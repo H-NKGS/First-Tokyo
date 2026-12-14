@@ -501,10 +501,10 @@ function openAir(h) {
 if (Date.now() >= Date.parse('2026-12-16T00:00:00+09:00')) document.getElementById('todo')?.remove();
 if (/^#(air-|stay|todo|pack|net|money|weather)/.test(location.hash)) openAir(location.hash);
 
-// 앨범: album/index.json 목록과 album/{id}.jpg(큰 사진), {id}_s.jpg(작은 사진).
+// 앨범: album/index.json 목록과 album/{id}.webp(큰 사진, 긴 쪽 1800px), {id}_s.webp(작은 사진 520px). 예전 것은 .jpg(x 값).
 // 올리기는 upload.html에서 환씨 기기에 저장된 열쇠로만 된다. 사진은 줄이면서 위치 정보가 빠진다.
 let ALB = [];
-const PIMG = (ph, small) => 'album/' + ph.id + (small ? '_s' : '') + '.jpg';
+const PIMG = (ph, small) => 'album/' + ph.id + (small ? '_s' : '') + '.' + (ph.x || 'jpg');
 const phName = ph => ph.k === 'etc' ? '' : (P[ph.k] ? P[ph.k].ko : '');
 const listOf = src => { const [t, v] = src.split(':'); return ALB.filter(ph => t === 'k' ? ph.k === v : ph.d === v); };
 const grid = (list, src) => `<ol class="pg">${list.map((ph, i) => `<li><button type="button" class="ph" data-src="${src}" data-i="${i}" aria-label="사진 크게 보기${ph.c ? ': ' + esc(ph.c) : ''}"><img src="${PIMG(ph, 1)}" alt="${esc(ph.c || phName(ph))}" loading="lazy"></button></li>`).join('')}</ol>`;
