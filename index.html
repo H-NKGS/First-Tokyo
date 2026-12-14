@@ -139,6 +139,13 @@ html:has(dialog[open]){overflow:hidden}
 .cmp th{font-weight:600;color:var(--sub);font-size:13px}
 .src{font-size:12px;color:var(--sub);margin-top:10px}
 .say .pr{display:block;font-size:15px;line-height:1.5;color:var(--ink);margin-top:2px}
+.fl3{grid-template-columns:repeat(3,1fr)}
+.grp{font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.02em;margin:30px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.db .say{margin:6px 0}
+.st .stb.home{padding:0}
+.done{color:var(--sub)}
+.done li::marker{content:"✓  "}
+@media (max-width:760px){ .fl3{grid-template-columns:1fr} }
 @media (max-width:560px){ .fl{grid-template-columns:1fr} }
 @media (max-width:760px){
   .wrap{padding:0 18px}
@@ -163,7 +170,7 @@ html:has(dialog[open]){overflow:hidden}
   <h1>First Tokyo Vibe</h1>
   <p class="lead">처음이라서, 다 설렌다. 도쿄 다섯 날을 가는 순서대로 적어 둡니다.</p>
   <p class="hint">들르는 곳을 누르면 주소, 로드뷰, 가는 이유가 열려요.</p>
-  <a class="airlink" href="#air">비행기·공항 수속 정리 보기</a>
+  <a class="airlink" href="#info">숙소·비행기·준비물 정보 보기</a>
   <div class="hero"><img src="assets/img/gate.webp" srcset="assets/img/gate-960.webp 960w, assets/img/gate.webp 1920w" sizes="(max-width:880px) 100vw, 880px" alt="인천공항 탑승구 창밖의 비행기 그림"></div>
   <ol class="nav">
     <li><a href="#d16"><span class="d">16 수</span><span class="t">도착</span></a></li>
@@ -174,14 +181,119 @@ html:has(dialog[open]){overflow:hidden}
   </ol>
 </header>
 
-<section class="air wrap" id="air" aria-labelledby="airT">
-  <p class="dno">비행기와 공항</p>
-  <h2 id="airT">비행기·공항 수속 정리</h2>
-  <p class="one">출발 전에 할 일부터 인천 도착까지, 순서대로. 눌러서 펼쳐요.</p>
-  <div class="fl">
+<section class="air wrap" id="info" aria-labelledby="airT">
+  <p class="dno">여행 정보</p>
+  <h2 id="airT">숙소 · 비행기 · 준비</h2>
+  <p class="one">묵는 곳, 할 일, 챙길 것, 공항 수속까지 한곳에. 눌러서 펼쳐요.</p>
+  <div class="fl fl3">
     <div><span class="d">가는 편 · 12.16 수</span><b>에어서울 RS267</b><span>인천 제2터미널 16:40 → 나리타 제1터미널 19:00</span></div>
+    <div><span class="d">숙소 · 16 ~ 20일 4박</span><b>언플랜 가구라자카</b><span>도자이선 가구라자카역 2번 출구에서 걸어서 3분</span></div>
     <div><span class="d">오는 편 · 12.20 일</span><b>에어서울 RS260</b><span>나리타 제1터미널 12:50 → 인천 제2터미널 15:35</span></div>
   </div>
+
+  <h3 class="grp">숙소와 준비</h3>
+  <details id="stay"><summary><span>숙소 · 언플랜 가구라자카 4박<small>주소, 가는 길, 체크인, 시설</small></span></summary><div class="db">
+    <h4>기본</h4>
+    <ul>
+      <li>UNPLAN Kagurazaka. 혼성 도미토리 이층침대, 조식·점심 포함</li>
+      <li>12.16 수 ~ 12.20 일, 4박. 부킹닷컴 결제 완료(187,859원, ¥22,822), 환불 불가</li>
+      <li>주소 <span lang="ja">東京都新宿区天神町23-1</span><br>23-1 Tenjin-cho, Shinjuku-ku, Tokyo 162-0808</li>
+      <li>프런트 03-6457-5171 (8~23시)</li>
+    </ul>
+    <h4>가는 길</h4>
+    <ul>
+      <li>도자이선 가구라자카역 2번 출구에서 걸어서 3분 (1b 출구는 7분)</li>
+      <li>유라쿠초선 에도가와바시역 4번 출구에서 7분 (17일 긴자에서 돌아올 때)</li>
+      <li>오에도선 우시고메카구라자카역 A2 출구에서 12분</li>
+      <li>나리타에서는 액세스 특급 → 니혼바시에서 도자이선, 약 1시간 20분</li>
+    </ul>
+    <h4>시간</h4>
+    <ul>
+      <li>체크인 16~23시 (21시 반쯤 도착한다고 알려 둠), 체크아웃 20일 11시</li>
+      <li>프런트가 닫힌 뒤에는 24시간 후문으로 출입 (출입 번호는 예약 안내에서 확인)</li>
+      <li>체크아웃 날 23시까지 짐 무료 보관</li>
+    </ul>
+    <h4>시설</h4>
+    <ul>
+      <li>샤워·화장실은 층마다 공용. 샴푸·린스·바디워시·드라이어 있음</li>
+      <li>수건은 대여 200엔이라 챙겨 가기. 우산은 무료 대여</li>
+      <li>세탁 300엔, 건조 30분 100엔</li>
+    </ul>
+    <h4>일본어 한 줄</h4>
+    <p class="say"><b lang="ja">チェックインお願いします。Booking.comで予約しました。</b><span class="pr">첵쿠인 오네가이시마스. 붓킹구 돗토 코무데 요야쿠시마시타.</span><small>체크인 부탁해요. 부킹닷컴으로 예약했어요.</small></p>
+    <p class="say"><b lang="ja">荷物を預かってもらえますか？</b><span class="pr">니모츠오 아즈캇테 모라에마스카?</span><small>짐 좀 맡아 줄 수 있어요? (20일 체크아웃 뒤)</small></p>
+    <p class="more"><a href="https://www.google.com/maps/search/?api=1&amp;query=UNPLAN%20Kagurazaka" target="_blank" rel="noopener">구글 지도에서 숙소 보기</a></p>
+  </div></details>
+
+  <details id="todo"><summary><span>할 일 · 끝난 것과 남은 것<small>12월 14일 밤 기준</small></span></summary><div class="db">
+    <h4>끝난 것</h4>
+    <ul class="done">
+      <li>비행기 왕복 (에어서울)</li>
+      <li>숙소 4박 예약·결제 (12/14)</li>
+      <li>일본 eSIM 결제·발권 (12/14)</li>
+    </ul>
+    <h4>남은 것</h4>
+    <ul>
+      <li><b>15일 월 낮</b> 한국 회선 음성로밍 차단 풀기 (아래 "통신")</li>
+      <li><b>15일 16:40부터</b> 가는 편 온라인 체크인</li>
+      <li><b>15일까지</b> 비지트 재팬 웹 입력, eSIM 설치, 여행자보험</li>
+      <li><b>15일까지</b> 스이카 충전, 엔화 1~2만 엔</li>
+      <li><b>15일</b> 날씨 다시 보기, 마리메코전 예약 (선택)</li>
+      <li>폭스바겐 세타가야에 방문 연락 (17일 13~16시, 안 되면 19일 오전)</li>
+      <li><b>16일 아침</b> 국제운전면허 발급</li>
+    </ul>
+  </div></details>
+
+  <details id="pack"><summary><span>챙길 것<small>서류, 돈, 비, 수영</small></span></summary><div class="db">
+    <ul>
+      <li>여권, 실물 운전면허증 + 국제운전면허 (전시장 시승 대비)</li>
+      <li>스이카, 엔화 1~2만 엔, 동전지갑</li>
+      <li>선물 (낱개 약과 또는 조미김 1세트 + 여분 1), 명함, 라인 QR</li>
+      <li>접이식 우산, 방수 겉옷, 여분 양말 (17일·20일 비 예보)</li>
+      <li>수건 (숙소 대여는 유료), 수영 용품 (17일 다쓰미)</li>
+      <li>돼지코, 보조배터리 (위탁 말고 기내로)</li>
+      <li>번역앱 오프라인 팩, 비지트 재팬 웹 로그인, 여행자보험</li>
+    </ul>
+  </div></details>
+
+  <details id="net"><summary><span>통신 · 일본 데이터와 한국 번호<small>eSIM 4일, 한국 문자·전화 받기</small></span></summary><div class="db">
+    <h4>일본 데이터</h4>
+    <ul>
+      <li>로밍도깨비 소프트뱅크 일본(로컬) 올데이 무제한 4일, 10,400원. 결제·발권 완료</li>
+      <li>출국 전에 메일의 QR로 설치만. 한국에서는 "등록 중"이 정상, 나리타에 내려서 켜기</li>
+      <li>하루 = 일본 도착 후 24시간이라 16일 저녁 ~ 20일 저녁까지. 연장 불가, 재설치 최대 10번, 핫스팟 3GB</li>
+    </ul>
+    <h4>한국 번호 (아이즈모바일)</h4>
+    <ul>
+      <li>지금 음성로밍이 막혀 있어 15일 월 9~18시(점심 12~13시 피하기)에 114 또는 채팅상담으로 풀기. 홈페이지에서는 안 돼요</li>
+      <li>데이터로밍 차단은 그대로 두기 (데이터는 eSIM으로)</li>
+      <li>문자 받기 무료, 전화 1분 119원</li>
+      <li>아이메시지는 한국 번호로 두고 "SMS로 보내기"는 끄기</li>
+    </ul>
+  </div></details>
+
+  <details id="money"><summary><span>돈과 교통카드<small>스이카, 현금, ATM</small></span></summary><div class="db">
+    <ul>
+      <li>교통은 스이카 하나로. 현대카드로 충전</li>
+      <li>현금은 1~2만 엔만 바꿔 가고, 모자라면 현지 이온은행·세븐일레븐 ATM</li>
+      <li>바 하이파이브는 자릿세 ¥1,000 + 칵테일 ¥1,600~2,500</li>
+      <li>요도바시에서 5,000엔(세전) 넘게 사면 면세 대상. 방법은 아래 "면세"</li>
+    </ul>
+  </div></details>
+
+  <details id="weather"><summary><span>날씨 · 16 ~ 20일<small>신주쿠 예보, 12월 14일 18시</small></span></summary><div class="db">
+    <table class="cmp">
+      <tr><th>날짜</th><th>날씨</th><th>기온</th><th>비</th></tr>
+      <tr><td>16 수</td><td>흐림 때때로 맑음</td><td class="tm">4~10℃</td><td class="tm">40%</td></tr>
+      <tr><td>17 목</td><td>흐림 한때 비</td><td class="tm">5~8℃</td><td class="tm">70%</td></tr>
+      <tr><td>18 금</td><td>맑음</td><td class="tm">5~17℃</td><td class="tm">20%</td></tr>
+      <tr><td>19 토</td><td>흐림</td><td class="tm">7~11℃</td><td class="tm">40%</td></tr>
+      <tr><td>20 일</td><td>비 (41mm)</td><td class="tm">4~5℃</td><td class="tm">90%</td></tr>
+    </table>
+    <p>18일 가마쿠라는 맑을 예정. 20일은 비가 많아 짐과 맥미니 상자를 방수로 싸기. 15일에 다시 확인해요.</p>
+  </div></details>
+
+  <h3 class="grp" id="air">비행기와 공항</h3>
 
   <details id="air-pre"><summary><span>출발 전 · 15일까지<small>비지트 재팬 웹, 온라인 체크인, eSIM</small></span></summary><div class="db">
     <h4>비지트 재팬 웹 (휴대폰에서 10분)</h4>
@@ -189,7 +301,7 @@ html:has(dialog[open]){overflow:hidden}
       <li>vjw.digital.go.jp 에서 계정 만들기 (공식이고 무료, 돈 내라는 곳은 가짜)</li>
       <li>여권은 카메라로 찍고, 영문 이름·번호·날짜가 여권과 같은지 확인</li>
       <li>입국 일정: 도착일 2026-12-16, 에어서울 RS267, 출발지 서울 인천(ICN)</li>
-      <li>일본 숙소: 예약 확인 메일의 영문 주소와 전화번호 그대로</li>
+      <li>일본 숙소: UNPLAN Kagurazaka, 23-1 Tenjin-cho, Shinjuku-ku, Tokyo 162-0808, 03-6457-5171</li>
       <li>방문 목적 관광, 체류 5일. 입국 질문(추방 이력·유죄·마약·총기 등)은 해당 없으면 모두 "아니요"</li>
       <li>세관 질문: 술 약 760ml 3병, 담배 200개비, 그 밖의 물건 합계 20만 엔까지 면세. 넘는 게 없고 육포·소시지 같은 육류 가공품도 없으면 "아니요"</li>
       <li>끝나면 휴대폰에 로그인한 채로 두기. 공항에서 "QR 코드 표시"를 누르면 입국 심사와 세관에 같은 QR 하나</li>
@@ -216,19 +328,19 @@ html:has(dialog[open]){overflow:hidden}
     </ol>
     <h4>숙소까지 열차</h4>
     <table class="cmp">
-      <tr><th>타는 차</th><th>출발</th><th>숙소 역 도착</th></tr>
-      <tr><td>액세스 특급 (니혼바시에서 지하철로 한 번 갈아타기)</td><td class="tm">20:05</td><td class="tm">21:26</td></tr>
+      <tr><th>타는 차</th><th>출발</th><th>가구라자카 도착</th></tr>
+      <tr><td>액세스 특급 (니혼바시에서 도자이선으로 한 번 갈아타기)</td><td class="tm">20:05</td><td class="tm">21:26</td></tr>
       <tr><td>놓치면 다음 액세스 특급</td><td class="tm">20:34</td><td class="tm">22:05</td></tr>
       <tr><td>그보다 늦으면 스카이라이너 (우에노에서 지하철)</td><td class="tm">20:40</td><td class="tm">21:56</td></tr>
     </table>
-    <p>액세스 특급은 스이카로 1,511엔(숙소 역까지). 숙소 체크인은 23시 마감이라 21:20 스카이라이너(22:37 도착)까지는 괜찮아요.</p>
+    <p>액세스 특급은 스이카로 1,511엔(가구라자카까지). 가구라자카역 2번 출구에서 숙소까지 걸어서 3분. 숙소 체크인은 23시 마감이라 21:20 스카이라이너(22:37 도착)까지는 괜찮아요.</p>
   </div></details>
 
   <details id="air-train"><summary><span>공항 열차 · 왕복권은 안 사요<small>스카이라이너 왕복권과 비교</small></span></summary><div class="db">
     <p>이번 숙소에서는 스카이액세스선 액세스 특급이 니혼바시까지 갈아타지 않고 바로 가요. 스카이라이너는 우에노·닛포리까지만 가서 지하철로 두 번 더 갈아타야 해요.</p>
     <table class="cmp">
       <tr><th>방법</th><th>왕복 요금</th><th>갈아타기 (편도)</th></tr>
-      <tr><td>액세스 특급 + 지하철 (스이카)</td><td class="tm">3,022엔</td><td>1번</td></tr>
+      <tr><td>액세스 특급 + 도자이선 (스이카)</td><td class="tm">3,022엔</td><td>1번</td></tr>
       <tr><td>스카이라이너 외국인 할인 왕복 4,500엔 + 지하철</td><td class="tm">4,918엔</td><td>2번</td></tr>
       <tr><td>스카이라이너 왕복 + 도쿄 지하철 72시간권 세트</td><td class="tm">6,100엔</td><td>2번</td></tr>
     </table>
@@ -246,7 +358,7 @@ html:has(dialog[open]){overflow:hidden}
 
   <details id="air-d20"><summary><span>12.20 일 · 나리타 출국<small>열차, 면세 확인, 체크인 순서</small></span></summary><div class="db">
     <ol>
-      <li><span class="tm">08:25</span> 체크아웃 (마감 11시), 숙소 역에서 지하철로 니혼바시</li>
+      <li><span class="tm">08:25</span> 체크아웃 (마감 11시), 가구라자카역에서 도자이선으로 니혼바시</li>
       <li><span class="tm">08:53</span> 니혼바시에서 액세스 특급 나리타공항행, 갈아타지 않고 <span class="tm">10:13</span> 나리타공항역(제1터미널). 다음 차는 09:37 → 10:52</li>
       <li>제1터미널 4층 보안검색 전에서 면세 확인 먼저: 와이파이 <span class="mono">Customs_WiFi_For_TaxRefund</span> 비밀번호 <span class="mono">jcustoms</span> → 비지트 재팬 웹 → 환급 절차 → Confirm → "Completed"면 끝 (화면은 영어)</li>
       <li>"Not Completed"(빨간 느낌표)가 뜨면 세관 창구에서 물건 보여 주기. 와이파이가 안 되면 중앙 빌딩 4층 세관 키오스크(5:30~23:00)에 여권</li>
@@ -264,7 +376,7 @@ html:has(dialog[open]){overflow:hidden}
       <li>신고할 게 없으면 신고서 없이 "신고 없음" 통로로</li>
     </ul>
   </div></details>
-  <p class="src">출처: 일본 디지털청·세관·나리타공항·에어서울·게이세이·한국 관세청 공식 안내, 열차 시각은 야후 노선 정보(2026년 12월 시간표). 2026년 12월 14일 확인.</p>
+  <p class="src">출처: 숙소는 부킹닷컴 숙소 안내, 날씨는 tenki.jp, 공항은 일본 디지털청·세관·나리타공항·에어서울·게이세이·한국 관세청 공식 안내, 열차 시각은 야후 노선 정보(2026년 12월 시간표). 2026년 12월 14일 확인.</p>
 </section>
 
 <main class="wrap" id="days"></main>
@@ -272,7 +384,7 @@ html:has(dialog[open]){overflow:hidden}
 <dialog id="pd" aria-labelledby="pdT"><div class="pd" id="pdIn"></div></dialog>
 
 <footer class="ft wrap">
-  <p>다녀온 날부터 직접 찍은 사진과 한 줄을 붙입니다. 숙소 위치는 다녀와서 공개해요.</p>
+  <p>다녀온 날부터 직접 찍은 사진과 한 줄을 붙입니다.</p>
   <p>그림: ChatGPT로 만든 리소 인쇄풍 일러스트 · 로드뷰: Google 스트리트 뷰 임베드 · 서체: Jost, Pretendard, DM Mono (OFL)</p>
   <p>영업시간·요금·열차 시각은 2026년 12월에 조사한 값이라 바뀔 수 있어요. 일본어 한국어 발음은 대략이에요.</p>
   <p><a href="https://github.com/H-NKGS/First-Tokyo-Vibe">github.com/H-NKGS/First-Tokyo-Vibe</a></p>
@@ -283,19 +395,20 @@ html:has(dialog[open]){overflow:hidden}
 const H = '숙소';
 const DAYS = [
   { id:'d16', no:'DAY 1 · 12.16 수', title:'도착', one:'저녁 비행기로 도착해서 숙소까지만.', img:'03-landing',
-    r:[ ['인천공항','16:40 출발',0,'icn1'], '비행기 · 약 2시간 20분', ['나리타공항','19:00 도착, 입국과 짐 찾기',1,'nrt1'], '액세스 특급 20:05 → 니혼바시에서 지하철 · 약 1시간 20분', [H,'체크인, 23시 마감'] ] },
+    r:[ ['인천공항','16:40 출발',0,'icn1'], '비행기 · 약 2시간 20분', ['나리타공항','19:00 도착, 입국과 짐 찾기',1,'nrt1'], '액세스 특급 20:05 → 니혼바시에서 도자이선 · 가구라자카 21:26', [H,'21시 반쯤 체크인 (23시 마감), 2번 출구에서 3분'] ] },
   { id:'d17', no:'DAY 2 · 12.17 목', title:'메구로 · 자유가오카 · 세타가야 · 긴자', one:'오후에 폭스바겐 전시장 견학, 저녁은 긴자.', img:'06-showroom',
-    r:[ [H,'아침 먹고 출발'], '지하철', ['메구로','마리메코전 (선택)',0,'teien'], '도큐선', ['자유가오카','점심과 디저트',0,'seveille'], '도큐 오이마치선 · 두 정거장', ['폭스바겐 세타가야','전시장 견학, 13~16시',1,'vw'], '전철', ['다쓰미','도쿄 아쿠아틱스 센터에서 수영',0,'aquatics'], '유라쿠초선', ['긴자','스시노미도리 저녁',0,'midori'], '걸어서', ['긴자','바 하이파이브에서 한 잔',0,'highfive'], '지하철', [H,''] ] },
+    r:[ [H,'8시 조식 먹고 출발'], '지하철', ['메구로','10시 마리메코전 (선택)',0,'teien'], '도큐선', ['자유가오카','11시 반 점심과 디저트',0,'seveille'], '도큐 오이마치선 · 두 정거장', ['폭스바겐 세타가야','13~16시 전시장 견학',1,'vw'], '전철 · 약 1시간 (추정)', ['다쓰미','17시 도쿄 아쿠아틱스 센터에서 수영',0,'aquatics'], '유라쿠초선', ['긴자','19시 반 스시노미도리 저녁',0,'midori'], '걸어서', ['긴자','21시 바 하이파이브, 23시 50분쯤 나오기',0,'highfive'], '유라쿠초선 → 에도가와바시역에서 걸어서 7분', [H,''] ] },
   { id:'d18', no:'DAY 3 · 12.18 금', title:'가마쿠라 · 에노시마 · 조후 온천', one:'바다를 따라 하루, 마무리는 온천.', img:'09-onsen',
-    r:[ [H,'아침 일찍 출발'], '지하철', ['신주쿠역','오다큐선 타는 곳',0,'odakyu'], '오다큐선 → 후지사와에서 에노덴', ['가마쿠라코코마에','바다 앞 건널목',0,'crossing'], '걸어서', ['시치리가하마','해변 산책',0,'shichiri'], '에노덴', ['하세','가마쿠라 대불, 하세데라',0,'daibutsu'], '에노덴', ['가마쿠라','고마치도리, 쓰루가오카하치만구',0,'hachimangu'], '에노덴', ['에노시마','해 질 녘과 일루미네이션',0,'cocking'], '오다큐선 → 신주쿠에서 게이오선', ['조후','온천 유모리노사토, 역에서 무료 셔틀',1,'yumori'], '게이오선 → 지하철', [H,''] ] },
+    r:[ [H,'8시 20분 출발'], '지하철', ['신주쿠역','오다큐선 타는 곳',0,'odakyu'], '오다큐선 → 후지사와에서 에노덴', ['가마쿠라코코마에','10시쯤 바다 앞 건널목',0,'crossing'], '걸어서', ['시치리가하마','해변 산책',0,'shichiri'], '에노덴', ['하세','가마쿠라 대불, 하세데라',0,'daibutsu'], '에노덴', ['가마쿠라','점심, 고마치도리, 쓰루가오카하치만구',0,'hachimangu'], '에노덴', ['에노시마','15시 반, 해 질 녘(16시 반쯤)과 일루미네이션',0,'cocking'], '17시 40분쯤 오다큐선 → 신주쿠에서 게이오선', ['조후','19시 반 온천 유모리노사토, 역에서 무료 셔틀',1,'yumori'], '게이오선 → 지하철', [H,'23시쯤 도착'] ] },
   { id:'d19', no:'DAY 4 · 12.19 토', title:'신주쿠 · 아키하바라 · 우에노 · 아사쿠사', one:'서쪽에서 동쪽으로, 박물관과 밤 산책.', img:'12-akihabara',
-    r:[ [H,''], '지하철', ['신주쿠','오카다야 (선택)',0,'okadaya'], 'JR 소부선', ['아사쿠사바시','이토리코트',0,'itoricot'], 'JR 소부선 · 한 정거장', ['아키하바라','요도바시 아키바',0,'yodobashi'], 'JR 야마노테선', ['우에노','도쿄국립박물관 히로시게전',1,'tnm'], '긴자선', ['아사쿠사','밤 산책과 카미야 바',0,'kamiya'], '지하철', [H,''] ] },
+    r:[ [H,'10시 출발'], '지하철', ['신주쿠','10시 반 오카다야 (선택)',0,'okadaya'], 'JR 소부선', ['아사쿠사바시','이토리코트',0,'itoricot'], 'JR 소부선 · 한 정거장', ['아키하바라','요도바시 아키바, 8층에서 점심',0,'yodobashi'], 'JR 야마노테선', ['우에노','15시 반 도쿄국립박물관 히로시게전',1,'tnm'], '긴자선', ['아사쿠사','18시 반 밤 산책과 카미야 바',0,'kamiya'], '아사쿠사선 → 니혼바시에서 도자이선 · 30~40분 (추정)', [H,''] ] },
   { id:'d20', no:'DAY 5 · 12.20 일', title:'귀국', one:'아침에 공항으로.', img:'01-takeoff',
-    r:[ [H,'8시 25분쯤 체크아웃'], '지하철 → 니혼바시 08:53 액세스 특급 · 10:13 도착', ['나리타공항','면세 확인, 체크인, 12:50 출발',1,'nrt2'], '비행기', ['인천공항','15:35 도착',0,'icn2'] ] },
+    r:[ [H,'8시 25분쯤 체크아웃'], '도자이선 → 니혼바시 08:53 액세스 특급 · 10:13 도착', ['나리타공항','면세 확인, 체크인, 12:50 출발',1,'nrt2'], '비행기', ['인천공항','15:35 도착',0,'icn2'] ] },
 ];
 
 // 장소: ko 이름, ja 현지 이름, sub 덧붙임, adr 주소, q 지도 검색어, sv 로드뷰 [파노라마, 위도, 경도, 방향, 기울기], why 가는 이유, tips, say 일본어 한 줄, more 다른 지도 링크
 const P = {
+  stay:{ ko:'언플랜 가구라자카', ja:'UNPLAN Kagurazaka', sub:'4박 · 혼성 도미토리', adr:'東京都新宿区天神町23-1 (23-1 Tenjin-cho, Shinjuku-ku, Tokyo)', q:'UNPLAN Kagurazaka', why:'다섯 날 내내 여기서 자요. 조식·점심 포함, 도자이선 가구라자카역 2번 출구에서 걸어서 3분.', tips:['체크인 16~23시, 체크아웃 20일 11시','프런트 8~23시 (03-6457-5171), 닫힌 뒤엔 24시간 후문','체크아웃 날 23시까지 짐 무료 보관','샤워·화장실은 층마다 공용, 수건 대여 200엔, 우산 무료'], say:['チェックインお願いします。Booking.comで予約しました。','체크인 부탁해요. 부킹닷컴으로 예약했어요.','첵쿠인 오네가이시마스. 붓킹구 돗토 코무데 요야쿠시마시타.'], more:[['숙소 정보 전체 (가는 길, 시설)','#stay']] },
   icn1:{ ko:'인천국제공항 제2터미널', q:'인천국제공항 제2여객터미널', why:'첫 도쿄로 가는 날. 에어서울은 제2터미널이에요.', tips:['16:40 출발 에어서울 RS267, 체크인 마감은 출발 60분 전(15:40)','온라인 체크인은 15일 16:40부터','eSIM은 출국 전에 설치만 해 두고 도착해서 켜기'], more:[['비행기·공항 수속 정리','#air-pre']] },
   nrt1:{ ko:'나리타국제공항 제1터미널', ja:'成田国際空港 第1ターミナル', q:'成田空港 第1ターミナル', why:'에어서울은 제1터미널(남쪽 윙)로 들어와요. 지하 나리타공항역에서 바로 열차.', tips:['입국 심사와 세관에서 비지트 재팬 웹 QR 하나','eSIM 켜고, 상륙 허가 정보를 비지트 재팬 웹에 등록(20일 면세 환급용)','액세스 특급 20:05, 놓치면 20:34'], say:['すみません、アクセス特急のホームはどこですか？','죄송한데, 액세스 특급 타는 곳이 어디예요?','스미마센, 아쿠세스 톳큐-노 호-무와 도코데스카?'], more:[['도착 순서와 열차 시각','#air-d16']] },
   teien:{ ko:'도쿄도 정원미술관', ja:'東京都庭園美術館', sub:'마리메코전 「무늬의 힘」', adr:'미나토구 시로카네다이 5-21-9', q:'東京都庭園美術館', sv:['z_aZYLlDcubnLWye9xQo3w',35.6379044,139.7177071,138,0],
@@ -351,7 +464,8 @@ document.getElementById('days').innerHTML = DAYS.map(d => {
     const n = home ? 0 : ++k;
     const num = home ? '<span class="n h">숙소</span>' : `<span class="n">${n}</span>`;
     const body = `<b>${esc(x[0])}</b>${x[1] ? `<small>${esc(x[1])}</small>` : ''}`;
-    const inner = x[3] && P[x[3]] ? `<button type="button" class="stb" data-p="${x[3]}" data-k="${esc(d.no)} · ${n}번째" aria-haspopup="dialog">${body}</button>` : `<div>${body}</div>`;
+    const pid = home ? 'stay' : x[3];
+    const inner = pid && P[pid] ? `<button type="button" class="stb" data-p="${pid}" data-k="${esc(d.no)} · ${home ? '숙소' : n + '번째'}" aria-haspopup="dialog">${body}</button>` : `<div>${body}</div>`;
     return `<li class="st${x[2] ? ' key' : ''}">${num}${inner}</li>`;
   }).join('');
   return `<section class="day" id="${d.id}" aria-labelledby="${d.id}t">
@@ -398,7 +512,7 @@ function openAir(h) {
   t.scrollIntoView({ block: 'start' });
   history.replaceState(null, '', h);
 }
-if (location.hash.startsWith('#air-')) openAir(location.hash);
+if (/^#(air-|stay|todo|pack|net|money|weather)/.test(location.hash)) openAir(location.hash);
 dlg.addEventListener('close', () => { box.innerHTML = ''; if (opener) opener.focus(); });
 </script>
 </body>
