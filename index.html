@@ -19,7 +19,7 @@
   --paper:#F3E3C7; --ink:#2A2626; --red:#D04B3B; --red-t:#A83526; --sky:#5183A1; --sky-t:#3B6788; --pine:#648844;
   --line:#BDAE92; --sub:#5E554B; --card:#F7ECD8;
   --sans:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-  --en:"Jost","Pretendard",sans-serif; --mono:"DM Mono",ui-monospace,monospace;
+  --en:"Jost","Pretendard",sans-serif; --mono:"DM Mono","Pretendard",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
 html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
@@ -31,7 +31,7 @@ a{color:inherit}
 /* 머리 */
 .hd{padding:48px 0 22px}
 .kicker{font:500 13px/1 var(--mono);color:var(--sub);letter-spacing:.04em;margin:0 0 14px}
-h1{font:600 clamp(40px,7.4vw,68px)/1 var(--en);letter-spacing:-0.02em;margin:0}
+h1.lead{font-weight:400;letter-spacing:-0.01em}
 .lead{font-size:clamp(16px,2.2vw,19px);margin:14px 0 0;color:var(--ink)}
 .hero{margin:26px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#e9d6b5}
 .hero img{width:100%;height:100%;object-fit:cover}
@@ -41,7 +41,8 @@ h1{font:600 clamp(40px,7.4vw,68px)/1 var(--en);letter-spacing:-0.02em;margin:0}
 .nav a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px 10px 11px;background:var(--card)}
 .nav a:hover{border-color:var(--ink)}
 .nav .d{font:500 13px/1 var(--mono);color:var(--sub)}
-.nav .t{display:block;font-weight:600;font-size:14px;line-height:1.35;margin-top:6px}
+.nav .t,.nav .s{display:block;font-weight:600;font-size:14px;line-height:1.35;margin-top:6px}
+.nav .s{display:none}
 
 /* 하루 */
 .day{padding:44px 0 8px;border-top:1px solid var(--line);margin-top:44px;scroll-margin-top:12px}
@@ -140,6 +141,28 @@ html:has(dialog[open]){overflow:hidden}
 .src{font-size:12px;color:var(--sub);margin-top:10px}
 .say .pr{display:block;font-size:15px;line-height:1.5;color:var(--ink);margin-top:2px}
 .fl3{grid-template-columns:repeat(3,1fr)}
+/* 앨범 */
+.pc{display:inline-block;margin-left:8px;font:500 11px/1 var(--mono);color:var(--sky-t);border:1px solid currentColor;border-radius:999px;padding:3px 7px 2px;vertical-align:3px}
+.alb{margin:28px 0 0}
+.alb h3{font-size:15px;font-weight:600;margin:0 0 10px}
+.cnt{font:500 12px/1 var(--mono);color:var(--sub);margin-left:6px}
+.pg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.ph{all:unset;box-sizing:border-box;display:block;cursor:pointer;border-radius:8px;overflow:hidden;aspect-ratio:1;background:var(--card);border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#1E1B1B;color:var(--paper);overflow:hidden}
+#lb::backdrop{background:rgba(0,0,0,.6)}
+.lbw{position:relative;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#lbI{width:100%;height:100%;object-fit:contain;display:block}
+.lbb{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 18px calc(16px + env(safe-area-inset-bottom));font-size:15px}
+#lbC{margin:0}
+#lbN{font:500 12px/1 var(--mono);opacity:.7;white-space:nowrap}
+#lb .x{position:absolute;top:12px;right:12px}
+.lbp,.lbn{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,227,199,.16);color:var(--paper);font:400 28px/1 var(--sans);cursor:pointer;display:grid;place-items:center}
+.lbp{left:10px}.lbn{right:10px}
+.lbp[hidden],.lbn[hidden]{display:none}
+@media (max-width:560px){ .pg{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))} }
+
 /* 날마다 지도 */
 .dbody{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start;margin:26px 0 0}
 .dbody .route{margin:0;max-width:none}
@@ -162,7 +185,7 @@ html:has(dialog[open]){overflow:hidden}
 @media (max-width:760px){ .fl3{grid-template-columns:1fr} }
 @media (max-width:560px){ .fl{grid-template-columns:1fr} }
 @media (max-width:760px){
-  .wrap{padding:0 18px}
+  .wrap{padding-left:18px;padding-right:18px}
   .hd{padding-top:32px}
   .nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
   .nav a{padding:8px 6px 9px;border-radius:8px}
@@ -174,6 +197,7 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media (max-width:420px){
   .nav .t{display:none}
+  .nav .s{display:block;font-size:11px;letter-spacing:-0.02em}
   .nav a{text-align:center}
 }
 </style>
@@ -181,18 +205,21 @@ html:has(dialog[open]){overflow:hidden}
 <body>
 <header class="hd wrap">
   <p class="kicker">2026.12.16 ~ 12.20</p>
-  <p class="lead">도쿄 다섯 날을 가는 순서대로 적어 둡니다.</p>
+  <h1 class="lead">도쿄 다섯 날을 가는 순서대로 적어 둡니다.</h1>
   <p class="hint">들르는 곳이나 지도의 번호를 누르면 주소, 로드뷰, 가는 이유가 열려요.</p>
   <a class="airlink" href="#info">숙소·비행기·준비물 정보 보기</a>
   <div class="hero"><img src="assets/img/gate.webp" srcset="assets/img/gate-960.webp 960w, assets/img/gate.webp 1920w" sizes="(max-width:880px) 100vw, 880px" alt="인천공항 탑승구 창밖의 비행기 그림"></div>
   <ol class="nav">
-    <li><a href="#d16"><span class="d">16 수</span><span class="t">도착</span></a></li>
-    <li><a href="#d17"><span class="d">17 목</span><span class="t">세타가야·긴자</span></a></li>
-    <li><a href="#d18"><span class="d">18 금</span><span class="t">가마쿠라·온천</span></a></li>
-    <li><a href="#d19"><span class="d">19 토</span><span class="t">아키하바라·우에노</span></a></li>
-    <li><a href="#d20"><span class="d">20 일</span><span class="t">귀국</span></a></li>
+    <li><a href="#d16"><span class="d">16 수</span><span class="t">도착</span><span class="s">도착</span></a></li>
+    <li><a href="#d17"><span class="d">17 목</span><span class="t">세타가야·긴자</span><span class="s">세타가야</span></a></li>
+    <li><a href="#d18"><span class="d">18 금</span><span class="t">가마쿠라·온천</span><span class="s">가마쿠라</span></a></li>
+    <li><a href="#d19"><span class="d">19 토</span><span class="t">아키하바라·우에노</span><span class="s">우에노</span></a></li>
+    <li><a href="#d20"><span class="d">20 일</span><span class="t">귀국</span><span class="s">귀국</span></a></li>
   </ol>
 </header>
+
+
+<main class="wrap" id="days"></main>
 
 <section class="air wrap" id="info" aria-labelledby="airT">
   <p class="dno">여행 정보</p>
@@ -209,7 +236,7 @@ html:has(dialog[open]){overflow:hidden}
     <h4>기본</h4>
     <ul>
       <li>UNPLAN Kagurazaka. 혼성 도미토리 이층침대, 조식·점심 포함</li>
-      <li>12.16 수 ~ 12.20 일, 4박. 부킹닷컴 결제 완료(187,859원, ¥22,822), 환불 불가</li>
+      <li>12.16 수 ~ 12.20 일, 4박. 부킹닷컴 결제 완료(187,859원, 22,822엔), 환불 불가</li>
       <li>주소 <span lang="ja">東京都新宿区天神町23-1</span><br>23-1 Tenjin-cho, Shinjuku-ku, Tokyo 162-0808</li>
       <li>프런트 03-6457-5171 (8~23시)</li>
     </ul>
@@ -234,7 +261,7 @@ html:has(dialog[open]){overflow:hidden}
     </ul>
     <h4>일본어 한 줄</h4>
     <p class="say"><b lang="ja">チェックインお願いします。Booking.comで予約しました。</b><span class="pr">첵쿠인 오네가이시마스. 붓킹구 돗토 코무데 요야쿠시마시타.</span><small>체크인 부탁해요. 부킹닷컴으로 예약했어요.</small></p>
-    <p class="say"><b lang="ja">荷物を預かってもらえますか？</b><span class="pr">니모츠오 아즈캇테 모라에마스카?</span><small>짐 좀 맡아 줄 수 있어요? (20일 체크아웃 뒤)</small></p>
+    <p class="say"><b lang="ja">荷物を預かってもらえますか？</b><span class="pr">니모츠오 아즈캇테 모라에마스카?</span><small>짐 좀 맡아 줄 수 있어요? (필요하면)</small></p>
     <p class="more"><a href="https://www.google.com/maps/search/?api=1&amp;query=UNPLAN%20Kagurazaka" target="_blank" rel="noopener">구글 지도에서 숙소 보기</a></p>
   </div></details>
 
@@ -287,9 +314,9 @@ html:has(dialog[open]){overflow:hidden}
 
   <details id="money"><summary><span>돈과 교통카드<small>스이카, 현금, ATM</small></span></summary><div class="db">
     <ul>
-      <li>교통은 스이카 하나로. 현대카드로 충전</li>
+      <li>교통은 스이카 하나로. 출발 전에 충전해 두기</li>
       <li>현금은 1~2만 엔만 바꿔 가고, 모자라면 현지 이온은행·세븐일레븐 ATM</li>
-      <li>바 하이파이브는 자릿세 ¥1,000 + 칵테일 ¥1,600~2,500</li>
+      <li>바 하이파이브는 자릿세 1,000엔 + 칵테일 1,600~2,500엔</li>
       <li>요도바시에서 5,000엔(세전) 넘게 사면 면세 대상. 방법은 아래 "면세"</li>
     </ul>
   </div></details>
@@ -303,7 +330,7 @@ html:has(dialog[open]){overflow:hidden}
       <tr><td>19 토</td><td>흐림</td><td class="tm">7~11℃</td><td class="tm">40%</td></tr>
       <tr><td>20 일</td><td>비 (41mm)</td><td class="tm">4~5℃</td><td class="tm">90%</td></tr>
     </table>
-    <p>18일 가마쿠라는 맑을 예정. 20일은 비가 많아 짐과 맥미니 상자를 방수로 싸기. 15일에 다시 확인해요.</p>
+    <p>18일 가마쿠라는 맑을 예정. 20일은 비가 많아 짐과 (산다면) 맥 미니 상자를 방수로 싸기. 15일에 다시 확인해요.</p>
   </div></details>
 
   <h3 class="grp" id="air">비행기와 공항</h3>
@@ -343,8 +370,8 @@ html:has(dialog[open]){overflow:hidden}
     <table class="cmp">
       <tr><th>타는 차</th><th>출발</th><th>가구라자카 도착</th></tr>
       <tr><td>액세스 특급 (니혼바시에서 도자이선으로 한 번 갈아타기)</td><td class="tm">20:05</td><td class="tm">21:26</td></tr>
-      <tr><td>놓치면 다음 액세스 특급</td><td class="tm">20:34</td><td class="tm">22:05</td></tr>
-      <tr><td>그보다 늦으면 스카이라이너 (우에노에서 지하철)</td><td class="tm">20:40</td><td class="tm">21:56</td></tr>
+      <tr><td>놓치면 다음 액세스 특급 (갈아타기 1번)</td><td class="tm">20:34</td><td class="tm">22:05</td></tr>
+      <tr><td>또는 스카이라이너, 20:34 액세스 특급보다 먼저 도착 (우에노에서 지하철)</td><td class="tm">20:40</td><td class="tm">21:56</td></tr>
     </table>
     <p>액세스 특급은 스이카로 1,511엔(가구라자카까지). 가구라자카역 2번 출구에서 숙소까지 걸어서 3분. 숙소 체크인은 23시 마감이라 21:20 스카이라이너(22:37 도착)까지는 괜찮아요.</p>
   </div></details>
@@ -365,7 +392,7 @@ html:has(dialog[open]){overflow:hidden}
       <li>가게에서는 세금 포함 가격으로 사고, 출국할 때 공항 세관에서 확인받은 뒤 소비세만큼 돌려받아요</li>
       <li>한 가게에서 하루 5,000엔(세전) 이상이면 대상. 살 때 여권(또는 비지트 재팬 웹 면세 QR) 보여 주기</li>
       <li>돌려받는 방법(카드, 현금)은 가게가 정해요. 요도바시에서 계산할 때 물어보기</li>
-      <li>산 물건은 20일 공항에서 짐 부치기 전까지 전부 갖고 있어야 해요. 맥미니는 기내로</li>
+      <li>산 물건은 20일 공항에서 짐 부치기 전까지 전부 갖고 있어야 해요. 맥 미니를 사면 기내로</li>
     </ul>
   </div></details>
 
@@ -392,9 +419,8 @@ html:has(dialog[open]){overflow:hidden}
   <p class="src">출처: 숙소는 부킹닷컴 숙소 안내, 날씨는 tenki.jp, 공항은 일본 디지털청·세관·나리타공항·에어서울·게이세이·한국 관세청 공식 안내, 열차 시각은 야후 노선 정보(2026년 12월 시간표). 2026년 12월 14일 확인.</p>
 </section>
 
-<main class="wrap" id="days"></main>
-
 <dialog id="pd" aria-labelledby="pdT"><div class="pd" id="pdIn"></div></dialog>
+<dialog id="lb" aria-label="사진 크게 보기"><div class="lbw"><img id="lbI" alt=""><div class="lbb"><p id="lbC"></p><span id="lbN"></span></div><button type="button" class="x" aria-label="닫기">×</button><button type="button" class="lbp" aria-label="이전 사진">‹</button><button type="button" class="lbn" aria-label="다음 사진">›</button></div></dialog>
 
 <footer class="ft wrap">
   <p>다녀온 날부터 직접 찍은 사진과 한 줄을 붙입니다.</p>
@@ -403,66 +429,8 @@ html:has(dialog[open]){overflow:hidden}
   <p><a href="https://github.com/H-NKGS/First-Tokyo-Vibe">github.com/H-NKGS/First-Tokyo-Vibe</a></p>
 </footer>
 
+<script src="assets/data.js?v=1"></script>
 <script>
-// 하루 = 그림 + 경로 순서. 정류장 [이름, 설명, 강조, 장소 id], 그 사이 이동 문구.
-const H = '숙소';
-const DAYS = [
-  { id:'d16', no:'DAY 1 · 12.16 수', title:'도착', one:'저녁 비행기로 도착해서 숙소까지만.', img:'03-landing',
-    r:[ ['인천공항','16:40 출발',0,'icn1'], '비행기 · 약 2시간 20분', ['나리타공항','19:00 도착, 입국과 짐 찾기',1,'nrt1'], '액세스 특급 20:05 → 니혼바시에서 도자이선 · 가구라자카 21:26', [H,'21시 반쯤 체크인 (23시 마감), 2번 출구에서 3분'] ] },
-  { id:'d17', no:'DAY 2 · 12.17 목', title:'메구로 · 자유가오카 · 세타가야 · 긴자', one:'오후에 폭스바겐 전시장 견학, 저녁은 긴자.', img:'06-showroom',
-    r:[ [H,'8시 조식 먹고 출발'], '지하철', ['메구로','10시 마리메코전 (선택)',0,'teien'], '도큐선', ['자유가오카','11시 반 점심과 디저트',0,'seveille'], '도큐 오이마치선 · 두 정거장', ['폭스바겐 세타가야','13~16시 전시장 견학',1,'vw'], '전철 · 약 1시간 (추정)', ['다쓰미','17시 도쿄 아쿠아틱스 센터에서 수영',0,'aquatics'], '유라쿠초선', ['긴자','19시 반 스시노미도리 저녁',0,'midori'], '걸어서', ['긴자','21시 바 하이파이브, 23시 50분쯤 나오기',0,'highfive'], '유라쿠초선 → 에도가와바시역에서 걸어서 7분', [H,''] ] },
-  { id:'d18', no:'DAY 3 · 12.18 금', title:'가마쿠라 · 에노시마 · 조후 온천', one:'바다를 따라 하루, 마무리는 온천.', img:'09-onsen',
-    r:[ [H,'8시 20분 출발'], '지하철', ['신주쿠역','오다큐선 타는 곳',0,'odakyu'], '오다큐선 → 후지사와에서 에노덴', ['가마쿠라코코마에','10시쯤 바다 앞 건널목',0,'crossing'], '걸어서', ['시치리가하마','해변 산책',0,'shichiri'], '에노덴', ['하세','가마쿠라 대불, 하세데라',0,'daibutsu'], '에노덴', ['가마쿠라','점심, 고마치도리, 쓰루가오카하치만구',0,'hachimangu'], '에노덴', ['에노시마','15시 반, 해 질 녘(16시 반쯤)과 일루미네이션',0,'cocking'], '17시 40분쯤 오다큐선 → 신주쿠에서 게이오선', ['조후','19시 반 온천 유모리노사토, 역에서 무료 셔틀',1,'yumori'], '게이오선 → 지하철', [H,'23시쯤 도착'] ] },
-  { id:'d19', no:'DAY 4 · 12.19 토', title:'신주쿠 · 아키하바라 · 우에노 · 아사쿠사', one:'서쪽에서 동쪽으로, 박물관과 밤 산책.', img:'12-akihabara',
-    r:[ [H,'10시 출발'], '지하철', ['신주쿠','10시 반 오카다야 (선택)',0,'okadaya'], 'JR 소부선', ['아사쿠사바시','이토리코트',0,'itoricot'], 'JR 소부선 · 한 정거장', ['아키하바라','요도바시 아키바, 8층에서 점심',0,'yodobashi'], 'JR 야마노테선', ['우에노','15시 반 도쿄국립박물관 히로시게전',1,'tnm'], '긴자선', ['아사쿠사','18시 반 밤 산책과 카미야 바',0,'kamiya'], '아사쿠사선 → 니혼바시에서 도자이선 · 30~40분 (추정)', [H,''] ] },
-  { id:'d20', no:'DAY 5 · 12.20 일', title:'귀국', one:'아침에 공항으로.', img:'01-takeoff',
-    r:[ [H,'8시 25분쯤 체크아웃'], '도자이선 → 니혼바시 08:53 액세스 특급 · 10:13 도착', ['나리타공항','면세 확인, 체크인, 12:50 출발',1,'nrt2'], '비행기', ['인천공항','15:35 도착',0,'icn2'] ] },
-];
-
-// 장소: ko 이름, ja 현지 이름, sub 덧붙임, adr 주소, q 지도 검색어, sv 로드뷰 [파노라마, 위도, 경도, 방향, 기울기], why 가는 이유, tips, say 일본어 한 줄, more 다른 지도 링크
-const P = {
-  stay:{ ll:[35.7050505,139.7314437], ko:'언플랜 가구라자카', ja:'UNPLAN Kagurazaka', sub:'4박 · 혼성 도미토리', adr:'東京都新宿区天神町23-1 (23-1 Tenjin-cho, Shinjuku-ku, Tokyo)', q:'UNPLAN Kagurazaka', why:'다섯 날 내내 여기서 자요. 조식·점심 포함, 도자이선 가구라자카역 2번 출구에서 걸어서 3분.', tips:['체크인 16~23시, 체크아웃 20일 11시','프런트 8~23시 (03-6457-5171), 닫힌 뒤엔 24시간 후문','체크아웃 날 23시까지 짐 무료 보관','샤워·화장실은 층마다 공용, 수건 대여 200엔, 우산 무료'], say:['チェックインお願いします。Booking.comで予約しました。','체크인 부탁해요. 부킹닷컴으로 예약했어요.','첵쿠인 오네가이시마스. 붓킹구 돗토 코무데 요야쿠시마시타.'], more:[['숙소 정보 전체 (가는 길, 시설)','#stay']] },
-  icn1:{ ko:'인천국제공항 제2터미널', q:'인천국제공항 제2여객터미널', why:'첫 도쿄로 가는 날. 에어서울은 제2터미널이에요.', tips:['16:40 출발 에어서울 RS267, 체크인 마감은 출발 60분 전(15:40)','온라인 체크인은 15일 16:40부터','eSIM은 출국 전에 설치만 해 두고 도착해서 켜기'], more:[['비행기·공항 수속 정리','#air-pre']] },
-  nrt1:{ ll:[35.7636035,140.3859353], ko:'나리타국제공항 제1터미널', ja:'成田国際空港 第1ターミナル', q:'成田空港 第1ターミナル', why:'에어서울은 제1터미널(남쪽 윙)로 들어와요. 지하 나리타공항역에서 바로 열차.', tips:['입국 심사와 세관에서 비지트 재팬 웹 QR 하나','eSIM 켜고, 상륙 허가 정보를 비지트 재팬 웹에 등록(20일 면세 환급용)','액세스 특급 20:05, 놓치면 20:34'], say:['すみません、アクセス特急のホームはどこですか？','죄송한데, 액세스 특급 타는 곳이 어디예요?','스미마센, 아쿠세스 톳큐-노 호-무와 도코데스카?'], more:[['도착 순서와 열차 시각','#air-d16']] },
-  teien:{ ko:'도쿄도 정원미술관', ja:'東京都庭園美術館', sub:'마리메코전 「무늬의 힘」', adr:'미나토구 시로카네다이 5-21-9', q:'東京都庭園美術館', sv:['z_aZYLlDcubnLWye9xQo3w',35.6379044,139.7177071,138,0],
-    why:'옛 아사카노미야 저택을 그대로 미술관으로 쓰는 곳. 마리메코 무늬를 아르데코 양식 실내에서 보는 전시라, 건물과 정원도 함께 볼거리예요.', tips:['날짜·시간 지정 예약제, 1,400엔','10~18시, 월요일 휴관, 12월 20일 종료','선택 일정: 아침 컨디션 보고 결정'] },
-  seveille:{ mz:'자유가오카·세타가야', ko:'파리 세베이유', ja:'パリセヴェイユ', adr:'메구로구 자유가오카 2-14-5', q:'パリセヴェイユ 自由が丘', sv:['rxNcyIq5mCw8UWZbWo6IGQ',35.6066905,139.6665433,5,0],
-    why:'디저트 동네 자유가오카에서 이름난 케이크 가게. 점심 먹고 디저트로 들러요.', tips:['줄을 설 수 있어요','쇼케이스는 사진 촬영 금지'], say:['これをひとつください','이거 하나 주세요','코레오 히토츠 쿠다사이'] },
-  vw:{ mz:'자유가오카·세타가야', ko:'폭스바겐 세타가야', ja:'フォルクスワーゲン世田谷', adr:'세타가야구 오야마다이 3-5-2', q:'Volkswagen世田谷 尾山台3-5-2', sv:['6CwTdm-ahpuokw9j9A6QhQ',35.602988,139.6552131,38,0],
-    why:'일본의 폭스바겐 전시장은 어떤 모습인지 직접 보러 가는 곳. 간파치 도로변의 유리 전시장이에요.', tips:['자유가오카에서 오이마치선 두 정거장, 오야마다이역에서 걸어서 10분','10~18시, 화·수요일 휴무','13~16시 사이 방문'], say:['見学だけでも大丈夫ですか？','구경만 해도 괜찮을까요?','켄가쿠다케데모 다이죠-부데스카?'] },
-  aquatics:{ ko:'도쿄 아쿠아틱스 센터', ja:'東京アクアティクスセンター', adr:'고토구 다쓰미 2-2-1', q:'東京アクアティクスセンター', sv:['dg9M9stcqqnfHC9SRMsBlQ',35.6524688,139.8147333,166,0],
-    why:'2020 도쿄 올림픽 수영 경기가 열린 수영장. 개인도 표를 사서 헤엄칠 수 있어요.', tips:['700엔에 2시간 30분','메인 풀은 100m를 헤엄칠 수 있어야 들어가요','수영모 필수, 빌릴 수 있어요','개방 시간은 가는 날 공식 홈페이지에서 한 번 더 확인'], say:['初めてです。どうすればいいですか？','처음이에요. 어떻게 하면 돼요?','하지메테데스. 도-스레바 이-데스카?'] },
-  midori:{ ko:'스시노미도리 긴자점', ja:'梅丘寿司の美登利総本店 銀座店', adr:'주오구 긴자 8초메, 도쿄고속도로 야마시타빌딩 1층', q:'梅丘寿司の美登利総本店 銀座店', sv:['DZzcXiE1Rf7R3SweMDns4g',35.6704365,139.7596237,84,0],
-    why:'줄 서서 먹는 가성비 좋은 스시집. 긴자 첫 저녁으로.', tips:['줄이 길어요. 번호표를 받고 기다리는 곳이라 일찍 가기'], say:['一人です。どのくらい待ちますか？','한 명이에요. 얼마나 기다려요?','히토리데스. 도노쿠라이 마치마스카?'] },
-  highfive:{ ko:'바 하이파이브', ja:'BAR HIGH FIVE', adr:'주오구 긴자 5-4-15, 에플로레 긴자5 지하 1층', q:'BAR HIGH FIVE 銀座', sv:['DXwFQfwbyevxt7TwwNOyug',35.6716592,139.7628788,106,0],
-    why:'메뉴판 없이 취향을 말하면 바텐더가 맞춰 만들어 주는 칵테일 바.', tips:['17시 오픈, 일요일 휴무','자릿세 1,000엔'], say:['さっぱりしたフルーティーなカクテルを、弱めでお願いします','상큼하고 과일 향 나는 칵테일, 약하게 부탁해요','삽파리시타 후루-티-나 카쿠테루오, 요와메데 오네가이시마스'] },
-  odakyu:{ ll:[35.6896067,139.7005713], ko:'오다큐선 신주쿠역', ja:'小田急線 新宿駅', q:'小田急線 新宿駅', why:'가마쿠라·에노시마로 가는 오다큐선 출발역.', say:['江ノ島・鎌倉フリーパスをください','에노시마·가마쿠라 프리패스 주세요','에노시마 카마쿠라 후리-파스오 쿠다사이'], tips:['에노시마·가마쿠라 프리패스 1,640엔(선택): 오다큐선 왕복과 에노덴 하루 타기, 따로 사는 것보다 390엔 이득','후지사와역에서 에노덴으로 갈아타기'] },
-  crossing:{ mz:'가마쿠라·에노시마', ko:'가마쿠라코코마에 건널목', ja:'鎌倉高校前駅 踏切', adr:'가마쿠라시 고시고에 1-1 (가마쿠라코코마에역)', q:'鎌倉高校前駅', sv:['S5Oz5wCEFsPW3bngG3hgjw',35.3074311,139.5020233,200,0],
-    why:'슬램덩크 오프닝에 나온 바다 앞 건널목. 에노덴이 바다를 배경으로 지나가요.', tips:['오후엔 붐벼서 아침에 먼저 들르기','정해진 곳에서만 촬영, 차도와 선로에 들어가지 않기'] },
-  shichiri:{ mz:'가마쿠라·에노시마', ko:'시치리가하마 해변', ja:'七里ヶ浜', adr:'가마쿠라시 시치리가하마', q:'七里ヶ浜', sv:['rF8Lkwrkk-T3nrXJgvpMLw',35.3043841,139.5143175,181,0],
-    why:'건널목에서 바다를 따라 걷는 길. 맑은 날엔 에노시마와 후지산이 보여요.', tips:['IMOS 고구마 크레페','시치리가하마역에서 에노덴 타고 하세로'] },
-  daibutsu:{ mz:'가마쿠라·에노시마', ko:'가마쿠라 대불', ja:'鎌倉大仏殿高徳院', sub:'고토쿠인, 하세데라', adr:'가마쿠라시 하세 4-2-28', q:'鎌倉大仏殿高徳院', sv:['m252ImsU8jWhZ6Pi13tnPg',35.3158295,139.5359843,347,0],
-    why:'밖에 앉아 있는 국보 청동 대불. 가까운 하세데라는 바다가 내려다보이는 절이에요.', tips:['하세역에서 걸어서','하세데라 주소: 가마쿠라시 하세 3-11-2'], more:[['하세데라 지도','長谷寺 鎌倉']] },
-  hachimangu:{ mz:'가마쿠라·에노시마', ko:'쓰루가오카하치만구', ja:'鶴岡八幡宮', sub:'고마치도리', adr:'가마쿠라시 유키노시타 2-1-31', q:'鶴岡八幡宮', sv:['SWjeueILuP5uGF-I0A-vpg',35.3259856,139.5563462,60,0],
-    why:'가마쿠라를 대표하는 신사. 가마쿠라역에서 고마치도리 상점가를 따라 걸어 올라가요.', tips:['고마치도리 먹거리: 유키노시타 로스트비프, 미스이 시라스동'], more:[['고마치도리 지도','小町通り 鎌倉']] },
-  cocking:{ mz:'가마쿠라·에노시마', ko:'에노시마 사무엘 코킹 정원', ja:'江の島サムエル・コッキング苑', adr:'후지사와시 에노시마 2-3-28', q:'江の島サムエル・コッキング苑', sv:['9gYgvLxt_1KKcoXOxjClpw',35.2997233,139.4790267,180,0],
-    why:'섬 꼭대기 정원에서 해 질 녘 바다와 겨울 일루미네이션을 봐요.', tips:['일루미네이션 12/1~2/28, 평일 17~20시 (12/19~30은 21시까지)','정원 입장 500엔'] },
-  yumori:{ ko:'온천 유모리노사토', ja:'深大寺天然温泉 湯守の里', adr:'조후시 진다이지모토마치 2-12-2', q:'調布 深大寺天然温泉 湯守の里', sv:['gF-6ytgmZWIUg2Hh9FGEqA',35.6639572,139.5485234,9,0],
-    why:'이번 여행에서 꼭 가 보려던 곳. 진다이지 옆 천연 온천으로, 검은 빛 온천물(구로유)이 특징이에요.', tips:['10~22시, 평일 1,080엔','조후역에서 무료 셔틀. 막차 시각은 안내마다 달라서 현장에서 확인','문신이 있으면 입장 불가'], say:['大人一人です。タオルセットもお願いします','어른 한 명이요. 수건 세트도 주세요','오토나 히토리데스. 타오루 셋토모 오네가이시마스'] },
-  okadaya:{ ko:'오카다야 신주쿠 본점', ja:'オカダヤ新宿本店', adr:'신주쿠구 신주쿠 3-23-17', q:'オカダヤ新宿本店', sv:['1RP5FqPf5HuSfQbKYgcOVg',35.6928582,139.7009455,352,0],
-    why:'뜨개실과 수예 재료가 많은 큰 수예점.', tips:['10:30~20:30','선택 일정'] },
-  itoricot:{ ko:'이토리코트', ja:'ITORICOT', adr:'다이토구 아사쿠사바시 1-9-12, 3층', q:'ITORICOT 浅草橋', sv:['ihMEp6erMcvnzejfvDMCSA',35.6970093,139.7858597,179,0],
-    why:'아사쿠사바시의 실 가게. 뜨개실 보러.', tips:['12월 휴무일: 1·7·8·15·22일 (19일은 영업)'] },
-  yodobashi:{ ko:'요도바시 아키바', ja:'ヨドバシAkiba', adr:'지요다구 간다하나오카초 1-1', q:'ヨドバシAkiba', sv:['DBk6ywS8o-hI3jBvADd4Rg',35.6987288,139.7737647,77,8],
-    why:'아키하바라역 앞 큰 전자제품 매장. 애플 코너에서 맥 미니 구경.', tips:['11월부터 면세는 세금 포함 가격으로 사고 출국 때 돌려받는 방식. 여권 꼭 챙기기','돌려받는 방법(카드, 현금)은 계산할 때 물어보기','8층 식당가'], say:['免税できますか？','면세 되나요?','멘제- 데키마스카?'], more:[['면세 바뀐 방식 정리','#air-tax']] },
-  tnm:{ ko:'도쿄국립박물관', ja:'東京国立博物館', sub:'히로시게전 「에도의 베스트 앵글」', adr:'다이토구 우에노코엔 13-9', q:'東京国立博物館', sv:['wHB7Z8UcLsH0bpxx5MS98g',35.7176838,139.7755992,33,0],
-    why:'우키요에 화가 우타가와 히로시게의 에도 풍경 판화전. 마지막 3기 「명소 에도 백경」이 12월 20일까지라 이번 여행에 딱 맞아요.', tips:['1,500엔, 예약 없이 입장','금·토요일은 20시까지'] },
-  kamiya:{ ko:'카미야 바', ja:'神谷バー', sub:'아사쿠사 밤 산책', adr:'다이토구 아사쿠사 1-1-1', q:'神谷バー', sv:['2ZVPBck36DF9HIAqbs_iZg',35.7107156,139.7970158,61,0],
-    why:'1880년에 문을 연 일본 최초의 서양식 바. 명물은 덴키브랑. 센소지 밤 산책과 묶어서.', tips:['토요일 영업시간은 가기 전에 확인'], say:['電気ブランをください','덴키브랑 주세요','덴키 부란오 쿠다사이'], more:[['센소지 지도','浅草寺']] },
-  nrt2:{ ll:[35.7636035,140.3859353], ko:'나리타국제공항 제1터미널', ja:'成田国際空港 第1ターミナル', q:'成田空港 第1ターミナル', why:'다섯 날의 마지막. 짐 부치기 전에 면세 확인부터.', tips:['니혼바시 08:53 액세스 특급 → 10:13 도착 (다음 09:37 → 10:52)','4층 보안검색 전에서 면세 확인 먼저, 그다음 에어서울 카운터(남쪽 윙)','체크인 마감 12:00 (출발 50분 전)'], say:['免税の手続きはどこですか？','면세 확인은 어디서 해요?','멘제-노 테츠즈키와 도코데스카?'], more:[['출국 순서와 면세 확인','#air-d20']] },
-  icn2:{ ko:'인천국제공항 제2터미널', q:'인천국제공항 제2여객터미널', why:'다녀와서 직접 찍은 사진과 한 줄을 여기에 붙여요.', tips:['15:35 도착','면세 한도 1인 800달러, 넘으면 자진신고'], more:[['인천 도착 세관','#air-icn']] },
-};
-
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const MAP = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const SV = v => `https://www.google.com/maps/embed?pb=!4v1734000000000!6m8!1m7!1s${v[0]}!2m2!1d${v[1]}!2d${v[2]}!3f${v[3]}!4f${v[4]}!5f0.78`;
@@ -507,6 +475,7 @@ function openPlace(btn) {
     </div>
     ${p.sv ? `<div class="sv"><iframe title="${esc(p.ko)} 주변 로드뷰" src="${SV(p.sv)}" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div><p class="cap">구글 스트리트 뷰 · 끌어서 둘러보기</p>` : ''}
     <div class="adr"><p>${p.adr ? `<small>주소</small>${esc(p.adr)}` : '<small>위치</small>구글 지도에서 보기'}</p><a class="go" href="${MAP(p.q)}" target="_blank" rel="noopener">구글 지도 열기</a></div>
+    ${albumBlock(btn.dataset.p)}
     ${p.why ? `<h4>가는 이유</h4><p class="why">${esc(p.why)}</p>` : ''}
     ${p.tips ? `<h4>알아 둘 것</h4><ul>${p.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
     ${p.say ? `<h4>일본어 한 줄</h4><p class="say"><b lang="ja">${esc(p.say[0])}</b>${p.say[2] ? `<span class="pr">${esc(p.say[2])}</span>` : ''}<small>${esc(p.say[1])} · 화면을 보여 줘도 돼요</small></p>` : ''}
@@ -528,7 +497,56 @@ function openAir(h) {
   t.scrollIntoView({ block: 'start' });
   history.replaceState(null, '', h);
 }
+// 출발(12/16 한국 시간)부터는 준비용 할 일 칸을 숨긴다
+if (Date.now() >= Date.parse('2026-12-16T00:00:00+09:00')) document.getElementById('todo')?.remove();
 if (/^#(air-|stay|todo|pack|net|money|weather)/.test(location.hash)) openAir(location.hash);
+
+// 앨범: album/index.json 목록과 album/{id}.jpg(큰 사진), {id}_s.jpg(작은 사진).
+// 올리기는 upload.html에서 환씨 기기에 저장된 열쇠로만 된다. 사진은 줄이면서 위치 정보가 빠진다.
+let ALB = [];
+const PIMG = (ph, small) => 'album/' + ph.id + (small ? '_s' : '') + '.jpg';
+const phName = ph => ph.k === 'etc' ? '' : (P[ph.k] ? P[ph.k].ko : '');
+const listOf = src => { const [t, v] = src.split(':'); return ALB.filter(ph => t === 'k' ? ph.k === v : ph.d === v); };
+const grid = (list, src) => `<ol class="pg">${list.map((ph, i) => `<li><button type="button" class="ph" data-src="${src}" data-i="${i}" aria-label="사진 크게 보기${ph.c ? ': ' + esc(ph.c) : ''}"><img src="${PIMG(ph, 1)}" alt="${esc(ph.c || phName(ph))}" loading="lazy"></button></li>`).join('')}</ol>`;
+function albumBlock(pid) { const l = listOf('k:' + pid); return l.length ? `<h4>앨범 <span class="cnt">${l.length}장</span></h4>${grid(l, 'k:' + pid)}` : ''; }
+function paintAlbums() {
+  document.querySelectorAll('#days .day').forEach(sec => {
+    const d = sec.id;
+    sec.querySelectorAll('.stb').forEach(b => {
+      b.querySelector('.pc')?.remove();
+      const n = ALB.filter(ph => ph.d === d && ph.k === b.dataset.p).length;
+      if (n) b.querySelector('b').insertAdjacentHTML('beforeend', `<span class="pc">사진 ${n}</span>`);
+    });
+    sec.querySelector('.alb')?.remove();
+    const l = listOf('d:' + d);
+    if (l.length) sec.insertAdjacentHTML('beforeend', `<div class="alb"><h3>이날 사진<span class="cnt">${l.length}장</span></h3>${grid(l, 'd:' + d)}</div>`);
+  });
+}
+fetch('album/index.json?r=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.photos) && j.photos.length) { ALB = j.photos; paintAlbums(); } }).catch(() => {});
+// 크게 보기
+const lb = document.getElementById('lb'), lbP = lb.querySelector('.lbp'), lbN = lb.querySelector('.lbn');
+let lbL = [], lbK = 0, lbFrom = null;
+function lbShow() {
+  const ph = lbL[lbK], im = document.getElementById('lbI');
+  im.src = PIMG(ph); im.alt = ph.c || phName(ph);
+  document.getElementById('lbC').textContent = [phName(ph), ph.c].filter(Boolean).join(' · ');
+  document.getElementById('lbN').textContent = (lbK + 1) + ' / ' + lbL.length;
+  lbP.hidden = lbN.hidden = lbL.length < 2;
+}
+const lbGo = s => { lbK = (lbK + s + lbL.length) % lbL.length; lbShow(); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('.ph'); if (!b) return;
+  lbL = listOf(b.dataset.src); lbK = +b.dataset.i; lbFrom = b; lbShow(); lb.showModal(); lb.querySelector('.x').focus();
+});
+lb.addEventListener('click', e => {
+  if (e.target.closest('.lbp')) lbGo(-1); else if (e.target.closest('.lbn')) lbGo(1);
+  else if (e.target.closest('.x') || e.target === lb || e.target.id === 'lbI') lb.close();
+});
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') lbGo(-1); if (e.key === 'ArrowRight') lbGo(1); });
+let lbX = null;
+lb.addEventListener('touchstart', e => { lbX = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.changedTouches[0].clientX - lbX; lbX = null; if (Math.abs(dx) > 40 && lbL.length > 1) { e.preventDefault(); lbGo(dx > 0 ? -1 : 1); } });
+lb.addEventListener('close', () => { document.getElementById('lbI').removeAttribute('src'); if (lbFrom && lbFrom.isConnected) lbFrom.focus(); });
 
 // 날마다 지도: 실제 지도(OpenFreeMap) 위에 들르는 곳 번호. 화면에 가까워지면 불러온다.
 const LL = id => { const p = P[id]; if (!p) return null; const v = p.ll || (p.sv && [p.sv[1], p.sv[2]]); return v ? [v[1], v[0]] : null; };
@@ -538,7 +556,7 @@ function dayGeo(d) {
     const home = x[0] === H, id = home ? 'stay' : x[3], n = home ? 0 : ++k, c = LL(id);
     if (!c) return;
     line.push(c);
-    const same = pts.find(o => home ? o.home : (!o.home && o.name === x[0]));
+    const same = pts.find(o => o.pid === id);
     if (same) { if (!home) same.nums.push(n); return; }
     pts.push({ c, home, name: home ? '숙소' : x[0], nums: home ? [] : [n], key: !!x[2], pid: id, mz: P[id].mz || '' });
   });
