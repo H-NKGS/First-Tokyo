@@ -140,6 +140,20 @@ html:has(dialog[open]){overflow:hidden}
 .src{font-size:12px;color:var(--sub);margin-top:10px}
 .say .pr{display:block;font-size:15px;line-height:1.5;color:var(--ink);margin-top:2px}
 .fl3{grid-template-columns:repeat(3,1fr)}
+/* 날마다 지도 */
+.dbody{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start;margin:26px 0 0}
+.dbody .route{margin:0;max-width:none}
+.mapw{position:sticky;top:16px}
+.dmap{height:440px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#EADBBE}
+.mapw .cap{margin:6px 2px 0}
+.dmap .maplibregl-ctrl-group{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.dmap .maplibregl-ctrl-attrib{background:rgba(243,227,199,.85);font-size:10px}
+.dmap .maplibregl-ctrl-attrib a{color:var(--sub)}
+@media (max-width:760px){
+  .dbody{grid-template-columns:1fr;gap:18px;margin-top:20px}
+  .mapw{position:static;order:-1}
+  .dmap{height:280px}
+}
 .grp{font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.02em;margin:30px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .db .say{margin:6px 0}
 .st .stb.home{padding:0}
@@ -168,7 +182,7 @@ html:has(dialog[open]){overflow:hidden}
 <header class="hd wrap">
   <p class="kicker">2026.12.16 ~ 12.20</p>
   <p class="lead">도쿄 다섯 날을 가는 순서대로 적어 둡니다.</p>
-  <p class="hint">들르는 곳을 누르면 주소, 로드뷰, 가는 이유가 열려요.</p>
+  <p class="hint">들르는 곳이나 지도의 번호를 누르면 주소, 로드뷰, 가는 이유가 열려요.</p>
   <a class="airlink" href="#info">숙소·비행기·준비물 정보 보기</a>
   <div class="hero"><img src="assets/img/gate.webp" srcset="assets/img/gate-960.webp 960w, assets/img/gate.webp 1920w" sizes="(max-width:880px) 100vw, 880px" alt="인천공항 탑승구 창밖의 비행기 그림"></div>
   <ol class="nav">
@@ -384,7 +398,7 @@ html:has(dialog[open]){overflow:hidden}
 
 <footer class="ft wrap">
   <p>다녀온 날부터 직접 찍은 사진과 한 줄을 붙입니다.</p>
-  <p>그림: ChatGPT로 만든 리소 인쇄풍 일러스트 · 로드뷰: Google 스트리트 뷰 임베드 · 서체: Jost, Pretendard, DM Mono (OFL)</p>
+  <p>그림: ChatGPT로 만든 리소 인쇄풍 일러스트 · 로드뷰: Google 스트리트 뷰 임베드 · 지도: OpenFreeMap, © OpenStreetMap 기여자 · 서체: Jost, Pretendard, DM Mono (OFL)</p>
   <p>영업시간·요금·열차 시각은 2026년 12월에 조사한 값이라 바뀔 수 있어요. 일본어 한국어 발음은 대략이에요.</p>
   <p><a href="https://github.com/H-NKGS/First-Tokyo-Vibe">github.com/H-NKGS/First-Tokyo-Vibe</a></p>
 </footer>
@@ -407,14 +421,14 @@ const DAYS = [
 
 // 장소: ko 이름, ja 현지 이름, sub 덧붙임, adr 주소, q 지도 검색어, sv 로드뷰 [파노라마, 위도, 경도, 방향, 기울기], why 가는 이유, tips, say 일본어 한 줄, more 다른 지도 링크
 const P = {
-  stay:{ ko:'언플랜 가구라자카', ja:'UNPLAN Kagurazaka', sub:'4박 · 혼성 도미토리', adr:'東京都新宿区天神町23-1 (23-1 Tenjin-cho, Shinjuku-ku, Tokyo)', q:'UNPLAN Kagurazaka', why:'다섯 날 내내 여기서 자요. 조식·점심 포함, 도자이선 가구라자카역 2번 출구에서 걸어서 3분.', tips:['체크인 16~23시, 체크아웃 20일 11시','프런트 8~23시 (03-6457-5171), 닫힌 뒤엔 24시간 후문','체크아웃 날 23시까지 짐 무료 보관','샤워·화장실은 층마다 공용, 수건 대여 200엔, 우산 무료'], say:['チェックインお願いします。Booking.comで予約しました。','체크인 부탁해요. 부킹닷컴으로 예약했어요.','첵쿠인 오네가이시마스. 붓킹구 돗토 코무데 요야쿠시마시타.'], more:[['숙소 정보 전체 (가는 길, 시설)','#stay']] },
+  stay:{ ll:[35.7050505,139.7314437], ko:'언플랜 가구라자카', ja:'UNPLAN Kagurazaka', sub:'4박 · 혼성 도미토리', adr:'東京都新宿区天神町23-1 (23-1 Tenjin-cho, Shinjuku-ku, Tokyo)', q:'UNPLAN Kagurazaka', why:'다섯 날 내내 여기서 자요. 조식·점심 포함, 도자이선 가구라자카역 2번 출구에서 걸어서 3분.', tips:['체크인 16~23시, 체크아웃 20일 11시','프런트 8~23시 (03-6457-5171), 닫힌 뒤엔 24시간 후문','체크아웃 날 23시까지 짐 무료 보관','샤워·화장실은 층마다 공용, 수건 대여 200엔, 우산 무료'], say:['チェックインお願いします。Booking.comで予約しました。','체크인 부탁해요. 부킹닷컴으로 예약했어요.','첵쿠인 오네가이시마스. 붓킹구 돗토 코무데 요야쿠시마시타.'], more:[['숙소 정보 전체 (가는 길, 시설)','#stay']] },
   icn1:{ ko:'인천국제공항 제2터미널', q:'인천국제공항 제2여객터미널', why:'첫 도쿄로 가는 날. 에어서울은 제2터미널이에요.', tips:['16:40 출발 에어서울 RS267, 체크인 마감은 출발 60분 전(15:40)','온라인 체크인은 15일 16:40부터','eSIM은 출국 전에 설치만 해 두고 도착해서 켜기'], more:[['비행기·공항 수속 정리','#air-pre']] },
-  nrt1:{ ko:'나리타국제공항 제1터미널', ja:'成田国際空港 第1ターミナル', q:'成田空港 第1ターミナル', why:'에어서울은 제1터미널(남쪽 윙)로 들어와요. 지하 나리타공항역에서 바로 열차.', tips:['입국 심사와 세관에서 비지트 재팬 웹 QR 하나','eSIM 켜고, 상륙 허가 정보를 비지트 재팬 웹에 등록(20일 면세 환급용)','액세스 특급 20:05, 놓치면 20:34'], say:['すみません、アクセス特急のホームはどこですか？','죄송한데, 액세스 특급 타는 곳이 어디예요?','스미마센, 아쿠세스 톳큐-노 호-무와 도코데스카?'], more:[['도착 순서와 열차 시각','#air-d16']] },
+  nrt1:{ ll:[35.7636035,140.3859353], ko:'나리타국제공항 제1터미널', ja:'成田国際空港 第1ターミナル', q:'成田空港 第1ターミナル', why:'에어서울은 제1터미널(남쪽 윙)로 들어와요. 지하 나리타공항역에서 바로 열차.', tips:['입국 심사와 세관에서 비지트 재팬 웹 QR 하나','eSIM 켜고, 상륙 허가 정보를 비지트 재팬 웹에 등록(20일 면세 환급용)','액세스 특급 20:05, 놓치면 20:34'], say:['すみません、アクセス特急のホームはどこですか？','죄송한데, 액세스 특급 타는 곳이 어디예요?','스미마센, 아쿠세스 톳큐-노 호-무와 도코데스카?'], more:[['도착 순서와 열차 시각','#air-d16']] },
   teien:{ ko:'도쿄도 정원미술관', ja:'東京都庭園美術館', sub:'마리메코전 「무늬의 힘」', adr:'미나토구 시로카네다이 5-21-9', q:'東京都庭園美術館', sv:['z_aZYLlDcubnLWye9xQo3w',35.6379044,139.7177071,138,0],
     why:'옛 아사카노미야 저택을 그대로 미술관으로 쓰는 곳. 마리메코 무늬를 아르데코 양식 실내에서 보는 전시라, 건물과 정원도 함께 볼거리예요.', tips:['날짜·시간 지정 예약제, 1,400엔','10~18시, 월요일 휴관, 12월 20일 종료','선택 일정: 아침 컨디션 보고 결정'] },
-  seveille:{ ko:'파리 세베이유', ja:'パリセヴェイユ', adr:'메구로구 자유가오카 2-14-5', q:'パリセヴェイユ 自由が丘', sv:['rxNcyIq5mCw8UWZbWo6IGQ',35.6066905,139.6665433,5,0],
+  seveille:{ mz:'자유가오카·세타가야', ko:'파리 세베이유', ja:'パリセヴェイユ', adr:'메구로구 자유가오카 2-14-5', q:'パリセヴェイユ 自由が丘', sv:['rxNcyIq5mCw8UWZbWo6IGQ',35.6066905,139.6665433,5,0],
     why:'디저트 동네 자유가오카에서 이름난 케이크 가게. 점심 먹고 디저트로 들러요.', tips:['줄을 설 수 있어요','쇼케이스는 사진 촬영 금지'], say:['これをひとつください','이거 하나 주세요','코레오 히토츠 쿠다사이'] },
-  vw:{ ko:'폭스바겐 세타가야', ja:'フォルクスワーゲン世田谷', adr:'세타가야구 오야마다이 3-5-2', q:'Volkswagen世田谷 尾山台3-5-2', sv:['6CwTdm-ahpuokw9j9A6QhQ',35.602988,139.6552131,38,0],
+  vw:{ mz:'자유가오카·세타가야', ko:'폭스바겐 세타가야', ja:'フォルクスワーゲン世田谷', adr:'세타가야구 오야마다이 3-5-2', q:'Volkswagen世田谷 尾山台3-5-2', sv:['6CwTdm-ahpuokw9j9A6QhQ',35.602988,139.6552131,38,0],
     why:'일본의 폭스바겐 전시장은 어떤 모습인지 직접 보러 가는 곳. 간파치 도로변의 유리 전시장이에요.', tips:['자유가오카에서 오이마치선 두 정거장, 오야마다이역에서 걸어서 10분','10~18시, 화·수요일 휴무','13~16시 사이 방문'], say:['見学だけでも大丈夫ですか？','구경만 해도 괜찮을까요?','켄가쿠다케데모 다이죠-부데스카?'] },
   aquatics:{ ko:'도쿄 아쿠아틱스 센터', ja:'東京アクアティクスセンター', adr:'고토구 다쓰미 2-2-1', q:'東京アクアティクスセンター', sv:['dg9M9stcqqnfHC9SRMsBlQ',35.6524688,139.8147333,166,0],
     why:'2020 도쿄 올림픽 수영 경기가 열린 수영장. 개인도 표를 사서 헤엄칠 수 있어요.', tips:['700엔에 2시간 30분','메인 풀은 100m를 헤엄칠 수 있어야 들어가요','수영모 필수, 빌릴 수 있어요','개방 시간은 가는 날 공식 홈페이지에서 한 번 더 확인'], say:['初めてです。どうすればいいですか？','처음이에요. 어떻게 하면 돼요?','하지메테데스. 도-스레바 이-데스카?'] },
@@ -422,16 +436,16 @@ const P = {
     why:'줄 서서 먹는 가성비 좋은 스시집. 긴자 첫 저녁으로.', tips:['줄이 길어요. 번호표를 받고 기다리는 곳이라 일찍 가기'], say:['一人です。どのくらい待ちますか？','한 명이에요. 얼마나 기다려요?','히토리데스. 도노쿠라이 마치마스카?'] },
   highfive:{ ko:'바 하이파이브', ja:'BAR HIGH FIVE', adr:'주오구 긴자 5-4-15, 에플로레 긴자5 지하 1층', q:'BAR HIGH FIVE 銀座', sv:['DXwFQfwbyevxt7TwwNOyug',35.6716592,139.7628788,106,0],
     why:'메뉴판 없이 취향을 말하면 바텐더가 맞춰 만들어 주는 칵테일 바.', tips:['17시 오픈, 일요일 휴무','자릿세 1,000엔'], say:['さっぱりしたフルーティーなカクテルを、弱めでお願いします','상큼하고 과일 향 나는 칵테일, 약하게 부탁해요','삽파리시타 후루-티-나 카쿠테루오, 요와메데 오네가이시마스'] },
-  odakyu:{ ko:'오다큐선 신주쿠역', ja:'小田急線 新宿駅', q:'小田急線 新宿駅', why:'가마쿠라·에노시마로 가는 오다큐선 출발역.', say:['江ノ島・鎌倉フリーパスをください','에노시마·가마쿠라 프리패스 주세요','에노시마 카마쿠라 후리-파스오 쿠다사이'], tips:['에노시마·가마쿠라 프리패스 1,640엔(선택): 오다큐선 왕복과 에노덴 하루 타기, 따로 사는 것보다 390엔 이득','후지사와역에서 에노덴으로 갈아타기'] },
-  crossing:{ ko:'가마쿠라코코마에 건널목', ja:'鎌倉高校前駅 踏切', adr:'가마쿠라시 고시고에 1-1 (가마쿠라코코마에역)', q:'鎌倉高校前駅', sv:['S5Oz5wCEFsPW3bngG3hgjw',35.3074311,139.5020233,200,0],
+  odakyu:{ ll:[35.6896067,139.7005713], ko:'오다큐선 신주쿠역', ja:'小田急線 新宿駅', q:'小田急線 新宿駅', why:'가마쿠라·에노시마로 가는 오다큐선 출발역.', say:['江ノ島・鎌倉フリーパスをください','에노시마·가마쿠라 프리패스 주세요','에노시마 카마쿠라 후리-파스오 쿠다사이'], tips:['에노시마·가마쿠라 프리패스 1,640엔(선택): 오다큐선 왕복과 에노덴 하루 타기, 따로 사는 것보다 390엔 이득','후지사와역에서 에노덴으로 갈아타기'] },
+  crossing:{ mz:'가마쿠라·에노시마', ko:'가마쿠라코코마에 건널목', ja:'鎌倉高校前駅 踏切', adr:'가마쿠라시 고시고에 1-1 (가마쿠라코코마에역)', q:'鎌倉高校前駅', sv:['S5Oz5wCEFsPW3bngG3hgjw',35.3074311,139.5020233,200,0],
     why:'슬램덩크 오프닝에 나온 바다 앞 건널목. 에노덴이 바다를 배경으로 지나가요.', tips:['오후엔 붐벼서 아침에 먼저 들르기','정해진 곳에서만 촬영, 차도와 선로에 들어가지 않기'] },
-  shichiri:{ ko:'시치리가하마 해변', ja:'七里ヶ浜', adr:'가마쿠라시 시치리가하마', q:'七里ヶ浜', sv:['rF8Lkwrkk-T3nrXJgvpMLw',35.3043841,139.5143175,181,0],
+  shichiri:{ mz:'가마쿠라·에노시마', ko:'시치리가하마 해변', ja:'七里ヶ浜', adr:'가마쿠라시 시치리가하마', q:'七里ヶ浜', sv:['rF8Lkwrkk-T3nrXJgvpMLw',35.3043841,139.5143175,181,0],
     why:'건널목에서 바다를 따라 걷는 길. 맑은 날엔 에노시마와 후지산이 보여요.', tips:['IMOS 고구마 크레페','시치리가하마역에서 에노덴 타고 하세로'] },
-  daibutsu:{ ko:'가마쿠라 대불', ja:'鎌倉大仏殿高徳院', sub:'고토쿠인, 하세데라', adr:'가마쿠라시 하세 4-2-28', q:'鎌倉大仏殿高徳院', sv:['m252ImsU8jWhZ6Pi13tnPg',35.3158295,139.5359843,347,0],
+  daibutsu:{ mz:'가마쿠라·에노시마', ko:'가마쿠라 대불', ja:'鎌倉大仏殿高徳院', sub:'고토쿠인, 하세데라', adr:'가마쿠라시 하세 4-2-28', q:'鎌倉大仏殿高徳院', sv:['m252ImsU8jWhZ6Pi13tnPg',35.3158295,139.5359843,347,0],
     why:'밖에 앉아 있는 국보 청동 대불. 가까운 하세데라는 바다가 내려다보이는 절이에요.', tips:['하세역에서 걸어서','하세데라 주소: 가마쿠라시 하세 3-11-2'], more:[['하세데라 지도','長谷寺 鎌倉']] },
-  hachimangu:{ ko:'쓰루가오카하치만구', ja:'鶴岡八幡宮', sub:'고마치도리', adr:'가마쿠라시 유키노시타 2-1-31', q:'鶴岡八幡宮', sv:['SWjeueILuP5uGF-I0A-vpg',35.3259856,139.5563462,60,0],
+  hachimangu:{ mz:'가마쿠라·에노시마', ko:'쓰루가오카하치만구', ja:'鶴岡八幡宮', sub:'고마치도리', adr:'가마쿠라시 유키노시타 2-1-31', q:'鶴岡八幡宮', sv:['SWjeueILuP5uGF-I0A-vpg',35.3259856,139.5563462,60,0],
     why:'가마쿠라를 대표하는 신사. 가마쿠라역에서 고마치도리 상점가를 따라 걸어 올라가요.', tips:['고마치도리 먹거리: 유키노시타 로스트비프, 미스이 시라스동'], more:[['고마치도리 지도','小町通り 鎌倉']] },
-  cocking:{ ko:'에노시마 사무엘 코킹 정원', ja:'江の島サムエル・コッキング苑', adr:'후지사와시 에노시마 2-3-28', q:'江の島サムエル・コッキング苑', sv:['9gYgvLxt_1KKcoXOxjClpw',35.2997233,139.4790267,180,0],
+  cocking:{ mz:'가마쿠라·에노시마', ko:'에노시마 사무엘 코킹 정원', ja:'江の島サムエル・コッキング苑', adr:'후지사와시 에노시마 2-3-28', q:'江の島サムエル・コッキング苑', sv:['9gYgvLxt_1KKcoXOxjClpw',35.2997233,139.4790267,180,0],
     why:'섬 꼭대기 정원에서 해 질 녘 바다와 겨울 일루미네이션을 봐요.', tips:['일루미네이션 12/1~2/28, 평일 17~20시 (12/19~30은 21시까지)','정원 입장 500엔'] },
   yumori:{ ko:'온천 유모리노사토', ja:'深大寺天然温泉 湯守の里', adr:'조후시 진다이지모토마치 2-12-2', q:'調布 深大寺天然温泉 湯守の里', sv:['gF-6ytgmZWIUg2Hh9FGEqA',35.6639572,139.5485234,9,0],
     why:'이번 여행에서 꼭 가 보려던 곳. 진다이지 옆 천연 온천으로, 검은 빛 온천물(구로유)이 특징이에요.', tips:['10~22시, 평일 1,080엔','조후역에서 무료 셔틀. 막차 시각은 안내마다 달라서 현장에서 확인','문신이 있으면 입장 불가'], say:['大人一人です。タオルセットもお願いします','어른 한 명이요. 수건 세트도 주세요','오토나 히토리데스. 타오루 셋토모 오네가이시마스'] },
@@ -445,7 +459,7 @@ const P = {
     why:'우키요에 화가 우타가와 히로시게의 에도 풍경 판화전. 마지막 3기 「명소 에도 백경」이 12월 20일까지라 이번 여행에 딱 맞아요.', tips:['1,500엔, 예약 없이 입장','금·토요일은 20시까지'] },
   kamiya:{ ko:'카미야 바', ja:'神谷バー', sub:'아사쿠사 밤 산책', adr:'다이토구 아사쿠사 1-1-1', q:'神谷バー', sv:['2ZVPBck36DF9HIAqbs_iZg',35.7107156,139.7970158,61,0],
     why:'1880년에 문을 연 일본 최초의 서양식 바. 명물은 덴키브랑. 센소지 밤 산책과 묶어서.', tips:['토요일 영업시간은 가기 전에 확인'], say:['電気ブランをください','덴키브랑 주세요','덴키 부란오 쿠다사이'], more:[['센소지 지도','浅草寺']] },
-  nrt2:{ ko:'나리타국제공항 제1터미널', ja:'成田国際空港 第1ターミナル', q:'成田空港 第1ターミナル', why:'다섯 날의 마지막. 짐 부치기 전에 면세 확인부터.', tips:['니혼바시 08:53 액세스 특급 → 10:13 도착 (다음 09:37 → 10:52)','4층 보안검색 전에서 면세 확인 먼저, 그다음 에어서울 카운터(남쪽 윙)','체크인 마감 12:00 (출발 50분 전)'], say:['免税の手続きはどこですか？','면세 확인은 어디서 해요?','멘제-노 테츠즈키와 도코데스카?'], more:[['출국 순서와 면세 확인','#air-d20']] },
+  nrt2:{ ll:[35.7636035,140.3859353], ko:'나리타국제공항 제1터미널', ja:'成田国際空港 第1ターミナル', q:'成田空港 第1ターミナル', why:'다섯 날의 마지막. 짐 부치기 전에 면세 확인부터.', tips:['니혼바시 08:53 액세스 특급 → 10:13 도착 (다음 09:37 → 10:52)','4층 보안검색 전에서 면세 확인 먼저, 그다음 에어서울 카운터(남쪽 윙)','체크인 마감 12:00 (출발 50분 전)'], say:['免税の手続きはどこですか？','면세 확인은 어디서 해요?','멘제-노 테츠즈키와 도코데스카?'], more:[['출국 순서와 면세 확인','#air-d20']] },
   icn2:{ ko:'인천국제공항 제2터미널', q:'인천국제공항 제2여객터미널', why:'다녀와서 직접 찍은 사진과 한 줄을 여기에 붙여요.', tips:['15:35 도착','면세 한도 1인 800달러, 넘으면 자진신고'], more:[['인천 도착 세관','#air-icn']] },
 };
 
@@ -473,7 +487,10 @@ document.getElementById('days').innerHTML = DAYS.map(d => {
       <div><p class="dno">${d.no}</p><h2 id="${d.id}t">${esc(d.title)}</h2><p class="one">${esc(d.one)}</p>
         <ol class="path" aria-label="경로 요약">${path.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
     </div>
-    <ol class="route" aria-label="경로 순서">${items}</ol>
+    <div class="dbody">
+      <ol class="route" aria-label="경로 순서">${items}</ol>
+      <div class="mapw"><div class="dmap" data-day="${d.id}" aria-label="${esc(d.no)} 들르는 곳 지도"></div><p class="cap">대략적인 위치 · 점선은 가는 순서만 이은 것${d.id === 'd16' || d.id === 'd20' ? ' · 인천은 지도 밖' : ''}</p></div>
+    </div>
   </section>`;
 }).join('');
 
@@ -512,6 +529,98 @@ function openAir(h) {
   history.replaceState(null, '', h);
 }
 if (/^#(air-|stay|todo|pack|net|money|weather)/.test(location.hash)) openAir(location.hash);
+
+// 날마다 지도: 실제 지도(OpenFreeMap) 위에 들르는 곳 번호. 화면에 가까워지면 불러온다.
+const LL = id => { const p = P[id]; if (!p) return null; const v = p.ll || (p.sv && [p.sv[1], p.sv[2]]); return v ? [v[1], v[0]] : null; };
+function dayGeo(d) {
+  let k = 0; const pts = [], line = [];
+  d.r.filter(Array.isArray).forEach(x => {
+    const home = x[0] === H, id = home ? 'stay' : x[3], n = home ? 0 : ++k, c = LL(id);
+    if (!c) return;
+    line.push(c);
+    const same = pts.find(o => home ? o.home : (!o.home && o.name === x[0]));
+    if (same) { if (!home) same.nums.push(n); return; }
+    pts.push({ c, home, name: home ? '숙소' : x[0], nums: home ? [] : [n], key: !!x[2], pid: id, mz: P[id].mz || '' });
+  });
+  return {
+    pts,
+    line: { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'LineString', coordinates: line }, properties: {} }] },
+    box: pts.reduce((b, o) => [[Math.min(b[0][0], o.c[0]), Math.min(b[0][1], o.c[1])], [Math.max(b[1][0], o.c[0]), Math.max(b[1][1], o.c[1])]], [[180, 90], [-180, -90]])
+  };
+}
+// 화면에서 가까운 곳끼리 한 점으로 묶고, 누르면 확대
+function grouped(map, pts) {
+  const px = pts.map(o => map.project(o.c)), left = new Set(pts.map((_, i) => i)), out = [];
+  while (left.size) {
+    const first = left.values().next().value, g = [first]; left.delete(first);
+    for (let q = 0; q < g.length; q++) for (const j of [...left]) if (Math.hypot(px[g[q]].x - px[j].x, px[g[q]].y - px[j].y) < 28) { g.push(j); left.delete(j); }
+    const m = g.map(i => pts[i]), nums = m.flatMap(o => o.nums).sort((a, b) => a - b);
+    const run = nums.length > 2 && nums[nums.length - 1] - nums[0] === nums.length - 1;
+    const names = [...new Set(m.map(o => o.name))];
+    const label = m.length === 1 ? m[0].name : (m.every(o => o.mz && o.mz === m[0].mz) ? m[0].mz : names.join('·'));
+    const c = [m.reduce((s, o) => s + o.c[0], 0) / m.length, m.reduce((s, o) => s + o.c[1], 0) / m.length];
+    out.push({ type: 'Feature', geometry: { type: 'Point', coordinates: c }, properties: {
+      name: label, num: run ? nums[0] + '~' + nums[nums.length - 1] : nums.join('·'),
+      kind: m.every(o => o.home) ? 'h' : m.some(o => o.key) ? 'k' : 'n', pid: m.length === 1 ? m[0].pid : '',
+      g: JSON.stringify(m.map(o => o.c)) } });
+  }
+  return { type: 'FeatureCollection', features: out };
+}
+const INK = '#2A2626', PAPER = '#F3E3C7';
+const tline = (id, cls, op, w, extra = {}) => ({ id, type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['all', ['in', ['get', 'class'], ['literal', cls]], ['!=', ['get', 'brunnel'], 'tunnel']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': INK, 'line-opacity': op, 'line-width': w }, ...extra });
+const BASE = {
+  version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  sources: { omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } },
+  layers: [
+    { id: 'bg', type: 'background', paint: { 'background-color': PAPER } },
+    { id: 'green', type: 'fill', source: 'omt', 'source-layer': 'park', paint: { 'fill-color': '#648844', 'fill-opacity': .13 } },
+    { id: 'wood', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['wood', 'forest']]], paint: { 'fill-color': '#648844', 'fill-opacity': .13 } },
+    { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': '#B4C8CF' } },
+    { id: 'river', type: 'line', source: 'omt', 'source-layer': 'waterway', paint: { 'line-color': '#B4C8CF', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, .6, 14, 2.4] } },
+    tline('major', ['motorway'], .1, ['interpolate', ['linear'], ['zoom'], 8, .4, 14, 1.6]),
+    tline('rail', ['rail'], .17, ['interpolate', ['linear'], ['zoom'], 8, .4, 14, 1]),
+  ]
+};
+let mlLoad = null;
+function loadML() {
+  if (mlLoad) return mlLoad;
+  const v = 'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl';
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = v + '.css'; document.head.appendChild(css);
+  mlLoad = new Promise((ok, no) => { const s = document.createElement('script'); s.src = v + '.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  return mlLoad;
+}
+function initMap(el) {
+  const d = DAYS.find(x => x.id === el.dataset.day), g = dayGeo(d);
+  const map = new maplibregl.Map({
+    container: el, style: BASE, bounds: g.box, fitBoundsOptions: { padding: { top: 50, bottom: 50, left: 84, right: 84 }, maxZoom: 14 },
+    cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0,
+    attributionControl: { compact: true },
+    localIdeographFontFamily: "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif",
+    locale: { 'CooperativeGesturesHandler.WindowsHelpText': 'Ctrl 키를 누른 채 스크롤하면 확대돼요', 'CooperativeGesturesHandler.MacHelpText': '⌘ 키를 누른 채 스크롤하면 확대돼요', 'CooperativeGesturesHandler.MobileHelpText': '두 손가락으로 움직여요', 'NavigationControl.ZoomIn': '확대', 'NavigationControl.ZoomOut': '축소' }
+  });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+  map.touchZoomRotate.disableRotation();
+  map.on('load', () => {
+    const at = el.querySelector('.maplibregl-ctrl-attrib'); if (at) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); }
+    map.addSource('line', { type: 'geojson', data: g.line });
+    map.addSource('pts', { type: 'geojson', data: grouped(map, g.pts) });
+    map.on('zoomend', () => map.getSource('pts').setData(grouped(map, g.pts)));
+    map.addLayer({ id: 'order', type: 'line', source: 'line', layout: { 'line-join': 'round' }, paint: { 'line-color': INK, 'line-opacity': .55, 'line-width': 1.6, 'line-dasharray': [1.6, 1.8] } });
+    map.addLayer({ id: 'pt', type: 'circle', source: 'pts', paint: { 'circle-radius': ['match', ['get', 'kind'], 'h', 8, ['case', ['>', ['length', ['get', 'num']], 2], 13, 11]], 'circle-color': ['match', ['get', 'kind'], 'k', '#D04B3B', 'h', PAPER, INK], 'circle-stroke-color': ['match', ['get', 'kind'], 'h', INK, PAPER], 'circle-stroke-width': 2 } });
+    map.addLayer({ id: 'lbl', type: 'symbol', source: 'pts', layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': 13, 'text-variable-anchor': ['left', 'right', 'top', 'bottom', 'top-left', 'bottom-left', 'top-right', 'bottom-right'], 'text-radial-offset': 1.25, 'text-max-width': 6, 'text-justify': 'auto', 'text-padding': 1 }, paint: { 'text-color': INK, 'text-halo-color': PAPER, 'text-halo-width': 2 } });
+    map.addLayer({ id: 'num', type: 'symbol', source: 'pts', layout: { 'text-field': ['get', 'num'], 'text-font': ['Noto Sans Bold'], 'text-size': ['case', ['>', ['length', ['get', 'num']], 2], 10, 12], 'text-allow-overlap': true, 'text-padding': 7 }, paint: { 'text-color': PAPER } });
+    const go = e => { const f = e.features && e.features[0]; if (!f) return;
+      if (!f.properties.pid) { const cs = JSON.parse(f.properties.g); map.fitBounds(cs.reduce((b, c) => b.extend(c), new maplibregl.LngLatBounds(cs[0], cs[0])), { padding: 80, maxZoom: 15 }); return; }
+      const b = document.querySelector('#' + d.id + ' .stb[data-p="' + f.properties.pid + '"]'); if (b) b.click(); };
+    ['pt', 'lbl', 'num'].forEach(l => { map.on('click', l, go); map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer'); map.on('mouseleave', l, () => map.getCanvas().style.cursor = ''); });
+  });
+}
+const mapIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  mapIO.unobserve(e.target);
+  loadML().then(() => initMap(e.target)).catch(() => { e.target.innerHTML = '<p class="cap" style="padding:14px">지도를 불러오지 못했어요.</p>'; });
+}), { rootMargin: '400px 0px' });
+document.querySelectorAll('.dmap').forEach(el => mapIO.observe(el));
 dlg.addEventListener('close', () => { box.innerHTML = ''; if (opener) opener.focus(); });
 </script>
 </body>
