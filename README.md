@@ -1,8 +1,8 @@
-# First Tokyo Vibe
+# First Tokyo
 
 처음이라서, 다 설렌다. 2026.12.16 ~ 12.20 혼자 떠나는 첫 도쿄 다섯 날.
 
-사이트: https://h-nkgs.github.io/First-Tokyo-Vibe/
+사이트: https://h-nkgs.github.io/First-Tokyo/
 
 ## 구성
 
