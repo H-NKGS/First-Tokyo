@@ -343,7 +343,7 @@ html:has(dialog[open]){overflow:hidden}
       <li><label><input type="checkbox" data-k="ins"><span class="tx"><b>15일까지</b> 여행자보험</span></label></li>
       <li><label><input type="checkbox" data-k="suica"><span class="tx"><b>15일까지</b> 스이카 충전</span></label></li>
       <li><label><input type="checkbox" data-k="yen"><span class="tx"><b>15일까지</b> 엔화 1~2만 엔</span></label></li>
-      <li><label><input type="checkbox" data-k="mari"><span class="tx"><b>15일</b> 마리메코전 예약 (선택)</span></label></li>
+      <li><label><input type="checkbox" data-k="mari"><span class="tx"><b>17일 아침</b> 마리메코전 당일권 (선택, 예약 매진) · <a href="https://webket.jp/pc/ticket/itemdetail?fc=00465&amp;ac=8001&amp;igc=0012" target="_blank" rel="noopener">취소표 확인</a></span></label></li>
       <li><label><input type="checkbox" data-k="pb"><span class="tx"><b>15일</b> 보조배터리 사기 (케이블 일체형 1만 mAh)</span></label></li>
       <li><label><input type="checkbox" data-k="noll"><span class="tx">NOLL 앱에 카드 등록 (해외결제 수수료 없는 카드)</span></label></li>
       <li><label><input type="checkbox" data-k="idp"><span class="tx"><b>16일 아침</b> 국제운전면허 발급</span></label></li>
@@ -504,7 +504,7 @@ html:has(dialog[open]){overflow:hidden}
   <p><a href="https://github.com/H-NKGS/First-Tokyo">github.com/H-NKGS/First-Tokyo</a></p>
 </footer>
 
-<script src="assets/data.js?v=6"></script>
+<script src="assets/data.js?v=7"></script>
 <script>
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const svg = (n, p) => `<svg class="ic ic-${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -627,7 +627,7 @@ function openPlace(btn) {
     ${p.why ? `<h4>가는 이유</h4><p class="why">${esc(p.why)}</p>` : ''}
     ${p.tips ? `<h4>알아 둘 것</h4><ul>${p.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
     ${p.say ? `<h4>일본어 한 줄</h4><p class="say"><b lang="ja">${esc(p.say[0])}</b>${p.say[2] ? `<span class="pr">${esc(p.say[2])}</span>` : ''}<small>${esc(p.say[1])} · 화면을 보여 줘도 돼요</small></p>` : ''}
-    ${p.more ? `<p class="more">${p.more.map(m => m[1][0] === '#' ? `<a href="${m[1]}" data-in>${esc(m[0])}</a>` : `<a href="${MAP(m[1])}" target="_blank" rel="noopener">${esc(m[0])}</a>`).join(' · ')}</p>` : ''}`;
+    ${p.more ? `<p class="more">${p.more.map(m => m[1][0] === '#' ? `<a href="${m[1]}" data-in>${esc(m[0])}</a>` : /^https?:/.test(m[1]) ? `<a href="${esc(m[1])}" target="_blank" rel="noopener">${esc(m[0])}</a>` : `<a href="${MAP(m[1])}" target="_blank" rel="noopener">${esc(m[0])}</a>`).join(' · ')}</p>` : ''}`;
   openDlg();
 }
 document.getElementById('days').addEventListener('click', e => { const b = e.target.closest('.stb'); if (b) openPlace(b); });
